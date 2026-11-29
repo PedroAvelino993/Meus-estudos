@@ -1,6 +1,14 @@
-@import "@fontsource-variable/inter";
-@import "@fontsource-variable/manrope";
-@import "@fontsource-variable/jetbrains-mono";
+/* pesos fixos (em vez das fontes variáveis): o PDF fica muito menor */
+@import "@fontsource/inter/latin-400.css";
+@import "@fontsource/inter/latin-500.css";
+@import "@fontsource/inter/latin-600.css";
+@import "@fontsource/inter/latin-700.css";
+@import "@fontsource/inter/latin-800.css";
+@import "@fontsource/manrope/latin-600.css";
+@import "@fontsource/manrope/latin-700.css";
+@import "@fontsource/manrope/latin-800.css";
+@import "@fontsource/jetbrains-mono/latin-400.css";
+@import "@fontsource/jetbrains-mono/latin-700.css";
 @import "@fontsource/instrument-serif/400.css";
 @import "@fontsource/instrument-serif/400-italic.css";
 @tailwind base;
@@ -73,5 +81,11 @@ a { text-underline-offset: 3px; }
   .print-tight { padding-top: 1.75rem !important; }
   .grain::after { display: none; }
   a { text-decoration: none; }
+  /* degradês com transparência viram imagens enormes no PDF: no impresso usamos versões opacas */
+  [class*="bg-gradient-to"]:not(.print-keep-grad) { background-image: none !important; }
+  .hook-card { background: linear-gradient(135deg, #0f2219, #0a0e0c 55%, #121a0c) !important; }
+  .glow-bg { background: radial-gradient(120% 80% at 90% -10%, #0c2a1f, #070908 60%) !important; }
+  /* o recorte do degradê no texto deixa contorno no PDF: usa cor sólida */
+  .text-gradient { background: none !important; color: #c6f135 !important; -webkit-background-clip: border-box; background-clip: border-box; }
 }
 @media (prefers-reduced-motion: reduce) { * { animation-duration: .01ms !important; transition-duration: .01ms !important; } }

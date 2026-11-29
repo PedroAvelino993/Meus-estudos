@@ -42,6 +42,9 @@ Dá para começar com o **celular**. Um computador acelera muito o trabalho com 
 O CapCut e outros editores geram legendas automaticamente com reconhecimento de voz. Elas economizam muito tempo, mas erram nomes, termos técnicos e gírias. **Revisar a legenda é parte do serviço** — erro de português em vídeo de empresa custa caro.
 :::
 
+:::foto videos-timeline Corte, ritmo e legenda: é na linha do tempo que um vídeo comum vira um vídeo que prende.
+:::
+
 ## Como conseguir clientes
 
 - **Procure quem já grava e posta mal:** perfis com vídeos sem legenda, cortes longos, áudio baixo. Eles já entenderam que precisam de vídeo — falta qualidade.

@@ -43,6 +43,9 @@ Um **celular com boa câmera** já resolve. Um tripé simples e um rebatedor (at
 - [WhatsApp Business](https://business.whatsapp.com) | Versão do WhatsApp para empresas, com catálogo, mensagens automáticas e etiquetas. | Configure mensagem de ausência, respostas rápidas e o catálogo de produtos do cliente.
 :::
 
+:::foto marketing-loja Lojas de rua, padarias e salões: os primeiros clientes costumam estar perto de você.
+:::
+
 ## Como conseguir clientes
 
 ### Prospecção presencial
@@ -109,6 +112,9 @@ Para menores de idade, ir acompanhado de um responsável às conversas comerciai
 - Pet shop (Google em dia) | 300 | R$ 300
 - Total mensal | 1650 | R$ 1.650
 > Valores ilustrativos, não média de mercado. Preços locais variam bastante conforme a cidade; pesquise o que profissionais da sua região cobram.
+:::
+
+:::foto marketing-padaria Fotos feitas no próprio estabelecimento, com luz natural, valem mais que qualquer banco de imagens.
 :::
 
 ## Como se destacar

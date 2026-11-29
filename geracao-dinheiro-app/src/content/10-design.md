@@ -39,6 +39,9 @@ Um computador é fortemente recomendado (Figma no navegador funciona bem). Dá p
 - Um documento-modelo de proposta e um de briefing (veja os modelos neste capítulo).
 - Biblioteca de referências organizada por segmento.
 
+:::foto design-esboco Antes do software, o raciocínio: esboços ajudam a encontrar a ideia certa mais rápido.
+:::
+
 ## Ferramentas
 
 :::tools

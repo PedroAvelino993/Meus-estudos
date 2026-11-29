@@ -6,6 +6,7 @@ import { CHAPTERS, type Chapter } from "../content/chapters";
 import { go, markDone, setSaved, useSaved } from "../lib/store";
 import { BlockView, StaticCtx } from "./Blocks";
 import { Icon } from "./icons";
+import { photo } from "../lib/photos";
 
 export function TocList({ current, onPick }: { current?: string; onPick?: () => void }) {
   const saved = useSaved();
@@ -84,6 +85,12 @@ function ChapterHero({ c, idx }: { c: Chapter; idx: number }) {
       <motion.h1 initial={{ opacity: 0, y: 26 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.08, ease: [0.16, 1, 0.3, 1] }} className="ink-title relative mt-6 font-display text-[2.4rem] font-extrabold leading-[1.02] tracking-tight text-white md:text-[3.6rem]">{c.title}</motion.h1>
       <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.3 }} className="muted relative mt-5 max-w-2xl font-serif text-[1.45rem] italic leading-snug text-mist-300 md:text-[1.7rem]">{c.subtitle}</motion.p>
       <motion.div initial={{ width: 0 }} animate={{ width: 96 }} transition={{ delay: 0.4, duration: 0.8 }} className="mt-8 h-[3px] rounded bg-gradient-to-r from-emerald-500 to-lime-400" />
+      <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25, duration: 0.9, ease: [0.16, 1, 0.3, 1] }} className="relative mb-6 mt-10 overflow-hidden rounded-[1.75rem] border border-white/10">
+        <motion.img src={photo(c.slug)} alt="" initial={{ scale: 1.12 }} animate={{ scale: 1 }} transition={{ duration: 1.8, ease: [0.16, 1, 0.3, 1] }} className="aspect-[16/9] w-full object-cover md:aspect-[21/9]" />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink-950/80 via-ink-950/10 to-transparent" />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-emerald-500/10 via-transparent to-lime-400/10 mix-blend-overlay" />
+        <div className="absolute bottom-4 left-5 flex items-center gap-2 font-mono text-[.65rem] tracking-[.22em] text-white/80 md:bottom-6 md:left-7"><span className="h-1.5 w-1.5 rounded-full bg-lime-400" />{c.label.toUpperCase()}</div>
+      </motion.div>
     </header>
   );
 }

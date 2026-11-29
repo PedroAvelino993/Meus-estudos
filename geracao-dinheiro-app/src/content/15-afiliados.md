@@ -41,6 +41,9 @@ Um celular para vídeos e fotos; um computador ajuda para blog, Pinterest e plan
 - [Google Search Console](https://search.google.com/search-console) | Ferramenta gratuita do Google que mostra como seu site aparece na busca. | Se criar um blog, acompanhe por quais pesquisas as pessoas chegam até você e melhore esses conteúdos.
 :::
 
+:::foto afiliados-compra Antes de comprar, as pessoas pesquisam. Quem responde bem a essas dúvidas ganha confiança.
+:::
+
 ## Como conseguir clientes
 
 No modelo de afiliados, "conseguir clientes" significa **construir audiência e confiança**:

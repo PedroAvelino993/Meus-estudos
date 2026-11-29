@@ -6,6 +6,7 @@ import type { Block } from "../lib/parse";
 import { Rich } from "./Rich";
 import { COMPARE, chapterBySlug } from "../content/chapters";
 import { go } from "../lib/store";
+import { usePhoto } from "../lib/photos";
 
 /** Desliga animações (modo leitura e impressão). */
 export const StaticCtx = createContext(false);
@@ -109,6 +110,7 @@ function CompareBoard() {
 }
 
 export function BlockView({ b, idx, sectionNo, chapterSlug }: { b: Block; idx: number; sectionNo?: number; chapterSlug: string }) {
+  const photo = usePhoto();
   switch (b.t) {
     case "section":
       return (
@@ -136,6 +138,18 @@ export function BlockView({ b, idx, sectionNo, chapterSlug }: { b: Block; idx: n
           </ul>
         </Reveal>
       );
+    case "photo":
+      return (
+        <Reveal>
+          <figure className="print-avoid mt-10">
+            <div className="relative overflow-hidden rounded-3xl border border-white/10">
+              <img src={photo(b.key)} alt={b.caption} loading="lazy" className="aspect-[16/9] w-full object-cover" />
+              <div className="deco pointer-events-none absolute inset-0 bg-gradient-to-t from-ink-950/50 via-transparent to-transparent" />
+            </div>
+            {b.caption && <figcaption className="muted mt-3 text-sm text-mist-400"><Rich text={b.caption} /></figcaption>}
+          </figure>
+        </Reveal>
+      );
     case "checklist":
       return (
         <Reveal>
@@ -158,7 +172,7 @@ export function BlockView({ b, idx, sectionNo, chapterSlug }: { b: Block; idx: n
     case "hook":
       return (
         <Reveal>
-          <div id={sectionNo ? "o-gancho" : undefined} className="print-avoid relative mt-2 scroll-mt-24 overflow-hidden rounded-3xl border border-lime-400/20 bg-gradient-to-br from-emerald-500/[.12] via-transparent to-lime-400/[.06] p-7 md:p-10">
+          <div id={sectionNo ? "o-gancho" : undefined} className="hook-card print-avoid relative mt-2 scroll-mt-24 overflow-hidden rounded-3xl border border-lime-400/20 bg-gradient-to-br from-emerald-500/[.12] via-transparent to-lime-400/[.06] p-7 md:p-10">
             <div className="font-mono text-[.7rem] tracking-[.22em] text-lime-400">{sectionNo ? `${String(sectionNo).padStart(2, "0")} · ` : ""}O GANCHO</div>
             <p className="ink-title mt-3 font-serif text-[1.65rem] italic leading-snug text-white md:text-[2rem]"><Rich text={b.text} /></p>
           </div>
@@ -344,7 +358,7 @@ function ChartBars({ title, items, max, note }: { title: string; items: { label:
           <div key={i}>
             <div className="mb-1 flex justify-between gap-3 text-[.85rem]"><span className="text-mist-300 muted">{it.label}</span><span className="font-mono font-semibold text-lime-400">{it.display}</span></div>
             <div className="h-2.5 overflow-hidden rounded-full bg-white/[.06]">
-              <div className="h-full rounded-full bg-gradient-to-r from-emerald-500 to-lime-400" style={{ width: show ? `${(it.value / max) * 100}%` : "0%", transition: still ? "none" : `width 1.2s cubic-bezier(.16,1,.3,1) ${i * 0.08}s` }} />
+              <div className="print-keep-grad h-full rounded-full bg-gradient-to-r from-emerald-500 to-lime-400" style={{ width: show ? `${(it.value / max) * 100}%` : "0%", transition: still ? "none" : `width 1.2s cubic-bezier(.16,1,.3,1) ${i * 0.08}s` }} />
             </div>
           </div>
         ))}

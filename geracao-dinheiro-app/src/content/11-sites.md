@@ -99,6 +99,9 @@ Deixe claro no contrato **quem fica responsável pela manutenção**. Existem do
 Mesmo que o cliente peça. O domínio é patrimônio da empresa; se estiver no seu nome, qualquer desentendimento futuro vira um problema sério para os dois lados.
 :::
 
+:::foto sites-codigo Ferramentas visuais resolvem a maior parte dos projetos; saber um pouco de código vira diferencial.
+:::
+
 ## Como cobrar
 
 :::price

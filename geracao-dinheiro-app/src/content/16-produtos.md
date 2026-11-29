@@ -45,6 +45,9 @@ Computador é recomendado para produzir. Custos iniciais baixos: as ferramentas 
 Plataformas de pagamento e venda exigem cadastro com dados pessoais e normalmente maioridade civil, ou permitem que menores atuem apenas com representação do responsável. **Não minta a idade.** Leia os termos com seus pais ou responsáveis e, se for o caso, use o cadastro deles, com você produzindo e eles administrando os recebimentos (detalhes no capítulo especial).
 :::
 
+:::foto produtos-app Planners, planilhas e sistemas no Notion: produtos que podem ser vendidos muitas vezes.
+:::
+
 ## Como conseguir clientes
 
 - **Nicho antes do produto:** "planner para quem vai fazer o ENEM" vende mais do que "planner bonito".

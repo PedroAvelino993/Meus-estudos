@@ -10,10 +10,10 @@ export default {
         lime: { 300: "#d9f99d", 400: "#c6f135", 500: "#a3e635" },
       },
       fontFamily: {
-        sans: ["'Inter Variable'", "system-ui", "sans-serif"],
-        display: ["'Manrope Variable'", "'Inter Variable'", "sans-serif"],
+        sans: ["Inter", "system-ui", "sans-serif"],
+        display: ["Manrope", "Inter", "sans-serif"],
         serif: ["'Instrument Serif'", "Georgia", "serif"],
-        mono: ["'JetBrains Mono Variable'", "ui-monospace", "monospace"],
+        mono: ["'JetBrains Mono'", "ui-monospace", "monospace"],
       },
       boxShadow: { glow: "0 0 0 1px rgba(52,211,153,.18), 0 20px 60px -20px rgba(16,185,129,.35)" },
     },

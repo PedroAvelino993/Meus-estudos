@@ -34,6 +34,9 @@ Para um adolescente, isso muda o jogo em dois pontos. Primeiro, **o cliente aval
 
 > Ninguém pergunta a idade do editor quando o vídeo prende a atenção até o último segundo.
 
+:::foto jovens Habilidade, um computador e vontade de aprender: o ponto de partida de quase todas as ideias deste livro.
+:::
+
 ## Por que habilidades podem valer mais do que capital inicial
 
 O modelo clássico de negócio começa com dinheiro: comprar estoque, alugar espaço, contratar. Os negócios deste livro começam com **habilidade + tempo + atenção ao cliente**. O "estoque" é o que você sabe fazer; o "ponto comercial" é o seu portfólio; o "capital" é o tempo que você investe aprendendo.

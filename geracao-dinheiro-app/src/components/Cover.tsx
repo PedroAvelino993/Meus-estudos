@@ -6,6 +6,7 @@ import { CHAPTERS, IDEAS } from "../content/chapters";
 import { go, useSaved } from "../lib/store";
 import { Icon } from "./icons";
 import { Counter } from "./Blocks";
+import { photo } from "../lib/photos";
 
 export function Cover() {
   const saved = useSaved();
@@ -79,11 +80,30 @@ export function Cover() {
                 </motion.button>
               );
             })}
-            <div className="absolute left-1/2 top-1/2 flex h-48 w-48 -translate-x-1/2 -translate-y-1/2 flex-col items-center justify-center rounded-full border border-lime-400/25 bg-gradient-to-b from-emerald-500/20 to-transparent text-center shadow-glow">
-              <div className="font-display text-6xl font-extrabold text-white"><Counter value={10} /></div>
-              <div className="font-mono text-[.65rem] tracking-[.25em] text-lime-400">OPORTUNIDADES</div>
+            <div className="absolute left-1/2 top-1/2 flex h-56 w-56 -translate-x-1/2 -translate-y-1/2 flex-col items-center justify-center overflow-hidden rounded-full border border-lime-400/30 text-center shadow-glow">
+              <img src={photo("capa")} alt="" className="absolute inset-0 h-full w-full object-cover" />
+              <div className="absolute inset-0 bg-gradient-to-b from-ink-950/30 via-ink-950/55 to-emerald-900/70" />
+              <div className="relative font-display text-6xl font-extrabold text-white"><Counter value={10} /></div>
+              <div className="relative font-mono text-[.65rem] tracking-[.25em] text-lime-400">OPORTUNIDADES</div>
             </div>
           </motion.div>
+        </div>
+
+        {/* vitrine de fotos das 10 ideias */}
+        <div className="-mx-6 mb-8 md:-mx-12">
+          <div className="flex snap-x snap-mandatory gap-3 overflow-x-auto px-6 pb-3 [scrollbar-width:none] md:px-12">
+            {IDEAS.map((c, i) => (
+              <motion.button key={c.slug} onClick={() => go("cap/" + c.slug)} initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.8 + i * 0.06, duration: 0.6 }}
+                className="group relative h-44 w-40 shrink-0 snap-start overflow-hidden rounded-2xl border border-white/10 text-left md:h-52 md:w-48">
+                <img src={photo(c.slug)} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-110" />
+                <div className="absolute inset-0 bg-gradient-to-t from-ink-950 via-ink-950/40 to-transparent" />
+                <div className="absolute inset-x-3 bottom-3">
+                  <div className="font-mono text-[.6rem] tracking-[.2em] text-lime-400">{c.label.toUpperCase()}</div>
+                  <div className="mt-1 line-clamp-3 font-display text-[.85rem] font-bold leading-tight text-white">{c.title}</div>
+                </div>
+              </motion.button>
+            ))}
+          </div>
         </div>
 
         <div className="grid grid-cols-2 gap-3 border-t border-white/[.07] pt-6 sm:grid-cols-4">

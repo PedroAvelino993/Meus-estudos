@@ -38,6 +38,9 @@ O plano funciona para **qualquer uma das 10 ideias**. Escolha **uma** (no máxim
 Os dias de revisão parecem "dias livres", mas são os que evitam que você repita os mesmos erros por semanas.
 :::
 
+:::foto plano-escrita Anote tudo: o caderno do projeto mostra o quanto você evoluiu em 30 dias.
+:::
+
 ## Semana 2 — Portfólio
 
 **Objetivo:** criar de 3 a 5 peças que mostrem resultado para o seu público.

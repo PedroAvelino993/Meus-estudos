@@ -1,2 +1,5 @@
 node_modules/
 *.log
+
+# PDF vendido na Cakto: não publicar no repositório
+public/a-geracao-do-dinheiro.pdf

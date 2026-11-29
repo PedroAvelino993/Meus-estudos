@@ -9,6 +9,7 @@ export type Block =
   | { t: "p"; text: Inline }
   | { t: "list"; items: Inline[]; ordered: boolean }
   | { t: "checklist"; items: Inline[]; title?: string }
+  | { t: "photo"; key: string; caption: string }
   | { t: "quote"; text: Inline }
   | { t: "hook"; text: Inline }
   | { t: "callout"; kind: string; title: string; body: Block[] }
@@ -83,6 +84,7 @@ export function parse(src: string): Block[] {
         }
         case "stats": out.push({ t: "stats", items: bullets.map((b) => { const [v, label] = splitPipes(b); const m = v.match(/^([^\d]*)([\d.,]+)(.*)$/); return { prefix: m?.[1] ?? "", value: Number((m?.[2] ?? "0").replace(/\./g, "").replace(",", ".")), suffix: m?.[3] ?? "", label }; }) }); break;
         case "checklist": out.push({ t: "checklist", title: arg || undefined, items: items.map((l) => l.replace(/^-\s+(\[ \]\s+)?/, "")) }); break;
+        case "foto": { const [key, ...cap] = arg.split(" "); out.push({ t: "photo", key, caption: cap.join(" ") }); break; }
         case "compare": out.push({ t: "compare" }); break;
         case "sources": out.push({ t: "sources", items: bullets.map((b) => { const [link, note = ""] = splitPipes(b); const m = link.match(/\[(.+?)\]\((.+?)\)/); return { name: m ? m[1] : link, url: m ? m[2] : "", note }; }) }); break;
         default: out.push({ t: "p", text: items.join(" ") });

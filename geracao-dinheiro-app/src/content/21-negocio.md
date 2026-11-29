@@ -66,6 +66,9 @@ Misturar o dinheiro do negócio com a mesada ou com os gastos pessoais é o erro
 
 *Divisão ilustrativa, não uma regra. O importante é decidir antes de gastar.*
 
+:::foto negocio-contas Separar o dinheiro do negócio desde o primeiro real evita a maior parte das dores de cabeça.
+:::
+
 ## Reinvestimento inteligente
 
 Reinvista no que **aumenta a sua capacidade de entregar ou de vender**, nesta ordem:
