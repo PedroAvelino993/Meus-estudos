@@ -1,0 +1,77 @@
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/manrope";
+@import "@fontsource-variable/jetbrains-mono";
+@import "@fontsource/instrument-serif/400.css";
+@import "@fontsource/instrument-serif/400-italic.css";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color-scheme: dark; }
+html, body { background: #070908; color: #eef3ef; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+body { font-family: "Inter Variable", system-ui, sans-serif; }
+::selection { background: rgba(198,241,53,.35); color: #fff; }
+a { text-underline-offset: 3px; }
+
+/* granulado discreto (textura de papel/revista) */
+.grain::after { content: ""; position: fixed; inset: -50%; pointer-events: none; z-index: 60; opacity: .05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+
+.glow-bg { background:
+  radial-gradient(60rem 40rem at 85% -10%, rgba(16,185,129,.16), transparent 60%),
+  radial-gradient(40rem 30rem at -10% 30%, rgba(198,241,53,.07), transparent 60%),
+  #070908; }
+
+.text-gradient { background: linear-gradient(100deg, #c6f135 0%, #34d399 55%, #10b981 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.hairline { border-color: rgba(255,255,255,.07); }
+.card { background: linear-gradient(180deg, rgba(255,255,255,.035), rgba(255,255,255,.015)); border: 1px solid rgba(255,255,255,.07); border-radius: 1.25rem; }
+
+/* tipografia de leitura */
+.prose-gd { font-size: 1.065rem; line-height: 1.78; color: #d6ded8; }
+.prose-gd strong { color: #fff; font-weight: 650; }
+.prose-gd em { color: #eef3ef; }
+.prose-gd a { color: #a3e635; text-decoration: underline; text-decoration-color: rgba(163,230,53,.4); }
+.prose-gd a:hover { text-decoration-color: #a3e635; }
+.prose-gd code { font-family: "JetBrains Mono Variable", monospace; font-size: .88em; background: rgba(255,255,255,.06); padding: .1em .4em; border-radius: .35em; color: #c6f135; }
+
+/* modo leitura: papel claro, tipografia maior, sem animações decorativas */
+.reading { color-scheme: light; }
+.reading body, .reading .reader-surface { background: #f6f3ec !important; color: #1b1f1c; }
+.reading .prose-gd { color: #2a302c; font-size: 1.16rem; line-height: 1.85; }
+.reading .prose-gd strong { color: #0b0e0d; }
+.reading .prose-gd em { color: #1b1f1c; }
+.reading .prose-gd a { color: #047857; text-decoration-color: rgba(4,120,87,.4); }
+.reading .prose-gd code { background: rgba(4,120,87,.08); color: #047857; }
+.reading .card { background: #fffdf8; border-color: rgba(0,0,0,.08); }
+.reading .ink-title { color: #0b0e0d !important; }
+.reading .muted { color: #5b645e !important; }
+.reading .glow-bg { background: #f6f3ec; }
+.reading .grain::after { display: none; }
+.reading .hairline { border-color: rgba(0,0,0,.08); }
+.reading .deco { display: none !important; }
+/* contraste dos acentos sobre o papel */
+.reading .reader-surface .text-lime-400, .reading .reader-surface .text-lime-400\/80 { color: #3f6212 !important; }
+.reading .reader-surface .text-emerald-400, .reading .reader-surface .text-emerald-300 { color: #047857 !important; }
+.reading .reader-surface .text-mist-400, .reading .reader-surface .text-mist-300 { color: #4b5563 !important; }
+.reading .reader-surface .text-white, .reading .reader-surface .text-mist-100, .reading .reader-surface .text-mist-200 { color: #111827 !important; }
+.reading .topbar { background: rgba(246,243,236,.88) !important; border-color: rgba(0,0,0,.08) !important; }
+.reading .topbar button:hover { background: rgba(0,0,0,.05); }
+.reading .reader-surface .bg-ink-900, .reading .reader-surface .bg-ink-800\/90 { background: #fffdf8 !important; border-color: rgba(0,0,0,.1) !important; }
+.reading .reader-surface .border-white\/10 { border-color: rgba(0,0,0,.1) !important; }
+
+/* rolagem bonita */
+* { scrollbar-width: thin; scrollbar-color: #242d29 transparent; }
+
+/* impressão / PDF: mantém a identidade escura */
+@page { size: A4; margin: 0; }
+@media print {
+  html, body { background: #070908 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .no-print { display: none !important; }
+  .print-page { break-after: page; page-break-after: always; }
+  .print-avoid { break-inside: avoid; page-break-inside: avoid; }
+  .print-keep, .prose-gd h3 { break-after: avoid; page-break-after: avoid; }
+  .print-tight { padding-top: 1.75rem !important; }
+  .grain::after { display: none; }
+  a { text-decoration: none; }
+}
+@media (prefers-reduced-motion: reduce) { * { animation-duration: .01ms !important; transition-duration: .01ms !important; } }

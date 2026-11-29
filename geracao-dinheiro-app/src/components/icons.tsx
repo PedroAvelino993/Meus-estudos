@@ -1,0 +1,3 @@
+import { Sparkles, LayoutGrid, Palette, MonitorSmartphone, Clapperboard, Wand2, Store, Share2, Package, Workflow, Radio, Presentation, Target, Briefcase, ShieldCheck, CalendarCheck, BookA, Wrench, type LucideIcon } from "lucide-react";
+export const ICONS: Record<string, LucideIcon> = { Sparkles, LayoutGrid, Palette, MonitorSmartphone, Clapperboard, Wand2, Store, Share2, Package, Workflow, Radio, Presentation, Target, Briefcase, ShieldCheck, CalendarCheck, BookA, Wrench };
+export const Icon = ({ name, ...p }: { name: string; size?: number; className?: string; strokeWidth?: number }) => { const C = ICONS[name] ?? Sparkles; return <C {...p} />; };
