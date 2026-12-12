@@ -31,7 +31,7 @@ export function Competitors() {
               <button
                 key={r.id}
                 onClick={() => (r.player ? ui.go("overview") : ui.select({ type: "competitor", id: r.id }))}
-                className={cx("grid w-full grid-cols-[28px_1fr_auto] items-center gap-2.5 px-3 py-2 text-left text-sm hover:bg-white/5 sm:grid-cols-[28px_1fr_90px_90px_110px]", r.player && "bg-cyan-400/10")}
+                className={cx("grid w-full grid-cols-[28px_1fr_auto] items-center gap-2.5 px-3 py-2 text-left text-sm hover:bg-white/5 cq:grid-cols-[28px_1fr_90px_90px_110px]", r.player && "bg-cyan-400/10")}
               >
                 <span className={cx("num text-center text-base font-semibold", i === 0 ? "text-amber-300" : "text-ink-400")}>{i === 0 ? <Crown size={16} className="mx-auto" /> : i + 1}</span>
                 <span className="flex min-w-0 items-center gap-2">
@@ -43,8 +43,8 @@ export function Competitors() {
                     <span className="block truncate text-[11px] text-ink-400">{comp ? `${flag(comp.country)} hub ${comp.hub} · ${AIRPORT_BY_IATA[comp.hub]?.city}` : `${flag(s.id.country)} base ${s.id.base}`}</span>
                   </span>
                 </span>
-                <span className="hidden text-right text-xs text-ink-300 sm:block">{r.fleet} aviões</span>
-                <span className="hidden text-right text-xs text-ink-300 sm:block">{r.routes} rota{r.routes === 1 ? "" : "s"}</span>
+                <span className="hidden text-right text-xs text-ink-300 cq:block">{r.fleet} aviões</span>
+                <span className="hidden text-right text-xs text-ink-300 cq:block">{r.routes} rota{r.routes === 1 ? "" : "s"}</span>
                 <span className="num text-right font-semibold">{money(r.value)}</span>
               </button>
             );
@@ -74,7 +74,7 @@ export function Competitors() {
       </Section>
 
       <Section title="Concorrentes">
-        <div className="grid gap-2 sm:grid-cols-2">
+        <div className="grid gap-2 cq:grid-cols-2">
           {s.competitors.map((c) => (
             <button key={c.id} onClick={() => ui.select({ type: "competitor", id: c.id })} className="card card-hover px-3 py-2.5 text-left">
               <div className="flex items-center gap-2">

@@ -55,7 +55,7 @@ export function AirportPicker({
                   {a.city} <span className="text-ink-400">· {a.name}</span>
                 </span>
                 <span className={cx("chip", a.size >= 3 && "text-cyan-300")}>{SIZE_SHORT[a.size]}</span>
-                <span className="hidden w-16 text-right text-xs text-ink-400 sm:block">{compact(a.pax)} pax</span>
+                <span className="hidden w-16 text-right text-xs text-ink-400 cq:block">{compact(a.pax)} pax</span>
               </button>
             </li>
           ))}

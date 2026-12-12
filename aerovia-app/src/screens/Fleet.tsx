@@ -27,7 +27,7 @@ export function Fleet() {
 
   return (
     <div className="space-y-4">
-      <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+      <div className="grid grid-cols-2 gap-2.5 cq:grid-cols-4">
         <Stat label="Aeronaves" value={s.fleet.length} sub={`${seats.toLocaleString("pt-BR")} assentos`} />
         <Stat label="Idade média" value={`${num(avgAge, 1)} anos`} sub={`condição média ${num(avgCond)}%`} />
         <Stat label="Leasing" value={`${money(leases)}/mês`} sub={`${s.fleet.filter((a) => a.ownership === "lease").length} em leasing`} />
@@ -66,7 +66,7 @@ export function Fleet() {
           }
         />
       )}
-      <div className="grid gap-2.5 sm:grid-cols-2">
+      <div className="grid gap-2.5 cq:grid-cols-2">
         {list.map((ac) => {
           const m = AIRCRAFT_BY_ID[ac.model];
           const r = ac.routeId ? e.routeById(ac.routeId) : null;

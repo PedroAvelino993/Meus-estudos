@@ -168,9 +168,9 @@ export function Confirm({
 
 export function PanelHeader({ kicker, title, sub, onClose, right }: { kicker?: ReactNode; title: ReactNode; sub?: ReactNode; onClose?: () => void; right?: ReactNode }) {
   return (
-    <header className="flex items-start justify-between gap-3 border-b border-line px-4 py-3">
+    <header className="flex items-start justify-between gap-3 border-b border-line px-4 py-3 [@media(max-height:499px)]:py-1.5">
       <div className="min-w-0">
-        {kicker && <div className="label text-cyan-300">{kicker}</div>}
+        {kicker && <div className="label text-cyan-300 [@media(max-height:499px)]:hidden">{kicker}</div>}
         <h2 className="truncate font-display text-xl font-semibold leading-tight">{title}</h2>
         {sub && <div className="mt-0.5 truncate text-xs text-ink-400">{sub}</div>}
       </div>

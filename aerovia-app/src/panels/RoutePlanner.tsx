@@ -111,7 +111,7 @@ export function RoutePlanner() {
       setErr(failMsg(res));
       return;
     }
-    const mobile = window.matchMedia("(max-width: 767px)").matches;
+    const mobile = ui.compact;
     ui.closePlanner();
     ui.go("map");
     if (!mobile) ui.select({ type: "route", id: res.id! });
@@ -125,10 +125,10 @@ export function RoutePlanner() {
 
   return (
     <div className="flex h-full flex-col">
-      <header className="flex items-center justify-between gap-3 border-b border-line px-4 py-3">
+      <header className="flex items-center justify-between gap-3 border-b border-line px-4 py-3 [@media(max-height:499px)]:py-1">
         <div>
-          <div className="label text-cyan-300">Planejador de rotas</div>
-          <h2 className="font-display text-xl font-semibold">Nova rota</h2>
+          <div className="label text-cyan-300 [@media(max-height:499px)]:hidden">Planejador de rotas</div>
+          <h2 className="font-display text-xl font-semibold [@media(max-height:499px)]:text-lg">Nova rota</h2>
         </div>
         <button className="rounded-lg p-2 text-ink-300 hover:bg-white/10 hover:text-white" onClick={ui.closePlanner} aria-label="Fechar planejador">
           <X size={18} />
@@ -372,7 +372,7 @@ export function RoutePlanner() {
         )}
         {err && <div className="rounded-lg border border-red-400/30 bg-red-500/10 px-3 py-2 text-sm text-red-200">{err}</div>}
       </div>
-      <footer className="flex items-center gap-2 border-t border-line px-4 py-3 safe-bottom">
+      <footer className="flex items-center gap-2 border-t border-line px-4 py-3 [@media(max-height:499px)]:py-1.5">
         <div className="min-w-0 flex-1 truncate text-sm text-ink-300">
           {B ? (
             <>

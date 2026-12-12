@@ -16,7 +16,7 @@ export function Upgrades() {
       <p className="text-sm text-ink-300">
         Melhorias são permanentes e valem para toda a companhia. Cada nível custa mais que o anterior. Caixa: <b className="text-ink-100">{money(s.cash)}</b>
       </p>
-      <div className="grid gap-2.5 sm:grid-cols-2">
+      <div className="grid gap-2.5 cq:grid-cols-2">
         {UPGRADES.map((u) => {
           const lvl = s.upgrades[u.id];
           const max = lvl >= u.maxLevel;
@@ -70,7 +70,7 @@ export function Upgrades() {
       </div>
       <div className="card px-4 py-3">
         <div className="label mb-2">Como a reputação é formada (alvo: {Math.round(rep.total)})</div>
-        <div className="grid grid-cols-1 gap-x-6 gap-y-1 text-xs sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-x-6 gap-y-1 text-xs cq:grid-cols-2">
           {rep.parts.map((p) => (
             <div key={p.label} className="flex justify-between">
               <span className="text-ink-400">{p.label}</span>

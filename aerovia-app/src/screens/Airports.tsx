@@ -87,7 +87,7 @@ export function Airports() {
                 <span className="block truncate text-[11px] text-ink-400">{a.name}</span>
               </span>
               {st ? st.hub ? <Tag tone="cyan"><Star size={10} /> hub</Tag> : <Tag tone="good">estação</Tag> : !ok ? <Tag tone="warn">bloqueado</Tag> : null}
-              <span className="hidden w-16 text-right text-xs text-ink-400 sm:block">{a.iata !== s.id.base ? km(dist(a.iata, s.id.base)) : "base"}</span>
+              <span className="hidden w-16 text-right text-xs text-ink-400 cq:block">{a.iata !== s.id.base ? km(dist(a.iata, s.id.base)) : "base"}</span>
               <span className="chip w-8 justify-center">{SIZE_SHORT[a.size]}</span>
               <span className={cx("w-16 text-right text-xs", a.paxEstimated ? "text-amber-300/80" : "text-ink-300")}>
                 {a.paxEstimated ? "≈" : ""}

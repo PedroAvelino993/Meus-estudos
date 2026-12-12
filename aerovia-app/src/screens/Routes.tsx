@@ -26,7 +26,7 @@ export function Routes() {
 
   return (
     <div className="space-y-4">
-      <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+      <div className="grid grid-cols-2 gap-2.5 cq:grid-cols-4">
         <Stat label="Rotas" value={s.routes.length} sub={`${Object.keys(s.stations).length} aeroportos`} />
         <Stat label="Lucro/dia (7d)" value={money(total, { sign: true })} tone={total >= 0 ? "good" : "bad"} sub="só os voos" />
         <Stat label="Ocupação (7d)" value={seats ? pct(pax / seats) : "—"} />
@@ -67,7 +67,7 @@ export function Routes() {
           const series = r.days.map((d) => d.revenue - d.cost);
           const sel = ui.sel?.type === "route" && ui.sel.id === r.id;
           return (
-            <button key={r.id} onClick={() => ui.select({ type: "route", id: r.id })} className={cx("card card-hover grid w-full grid-cols-[1fr_auto] items-center gap-3 px-3 py-2.5 text-left sm:grid-cols-[1.4fr_0.8fr_0.7fr_auto]", sel && "!border-cyan-400/70")}>
+            <button key={r.id} onClick={() => ui.select({ type: "route", id: r.id })} className={cx("card card-hover grid w-full grid-cols-[1fr_auto] items-center gap-3 px-3 py-2.5 text-left cq:grid-cols-[1.4fr_0.8fr_0.7fr_auto]", sel && "!border-cyan-400/70")}>
               <div className="min-w-0">
                 <div className="flex items-center gap-1.5 font-semibold">
                   <span className="font-mono text-cyan-300">
@@ -80,11 +80,11 @@ export function Routes() {
                   {flag(A.country)} {A.city} ⇄ {flag(B.country)} {B.city} · {km(r.dist)} · {TIER_LABEL[tier]}
                 </div>
               </div>
-              <div className="hidden text-xs text-ink-300 sm:block">
+              <div className="hidden text-xs text-ink-300 cq:block">
                 {num(r.freq, 1)}×/dia · {acs} avião{acs === 1 ? "" : "es"}
                 <div className="text-ink-400">ocupação {agg.days ? pct(agg.lf) : "—"}</div>
               </div>
-              <div className="hidden sm:block">{series.length > 1 && <Sparkline values={series} color={agg.profitDay >= 0 ? SERIES.a : SERIES.b} height={28} />}</div>
+              <div className="hidden cq:block">{series.length > 1 && <Sparkline values={series} color={agg.profitDay >= 0 ? SERIES.a : SERIES.b} height={28} />}</div>
               <div className="text-right">
                 <div className={cx("num font-semibold", !agg.days ? "text-ink-400" : agg.profitDay >= 0 ? "text-good" : "text-bad")}>{agg.days ? money(agg.profitDay, { sign: true }) : "novo"}</div>
                 <div className="text-[10.5px] text-ink-400">por dia</div>

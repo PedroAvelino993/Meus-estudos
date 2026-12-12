@@ -1,4 +1,5 @@
 import type { Config } from "tailwindcss";
+import plugin from "tailwindcss/plugin";
 
 export default {
   content: ["./index.html", "./src/**/*.{ts,tsx}"],
@@ -36,5 +37,12 @@ export default {
       },
     },
   },
-  plugins: [],
+  plugins: [
+    // Os painéis mudam de largura (celular, tablet, desktop, com ou sem o painel da direita):
+    // o layout interno segue a largura do painel (classe .cq), não a da janela.
+    plugin(({ addVariant }) => {
+      addVariant("cq", "@container (min-width: 480px)");
+      addVariant("cq2", "@container (min-width: 600px)");
+    }),
+  ],
 } satisfies Config;

@@ -27,7 +27,7 @@ export function Stats() {
       />
       {tab === "geral" && (
         <>
-          <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
+          <div className="grid grid-cols-2 gap-2.5 cq:grid-cols-3">
             <Stat label="Passageiros" value={compact(st.pax)} />
             <Stat label="Voos" value={num(st.flights)} sub={`${num(st.fullFlights)} lotados`} />
             <Stat label="Km voados" value={compact(st.km)} sub={`${num(st.km / 40075, 1)} voltas na Terra`} />
@@ -99,7 +99,7 @@ export function Stats() {
             </div>
           </Section>
           <Section title={`Conquistas (${Object.keys(s.achievements).length}/${ACHIEVEMENTS.length})`}>
-            <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+            <div className="grid grid-cols-2 gap-2 cq:grid-cols-3">
               {ACHIEVEMENTS.map((a) => {
                 const got = s.achievements[a.id];
                 const Icon = iconFor(a.icon);

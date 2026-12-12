@@ -39,7 +39,7 @@ export function Finance() {
 
   return (
     <div className="space-y-5">
-      <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
+      <div className="grid grid-cols-2 gap-2.5 cq:grid-cols-3">
         <Stat label="Caixa" value={money(s.cash)} tone={s.cash < 0 ? "bad" : undefined} sub={s.cash < 0 ? "cheque especial: 0,08%/dia" : "disponível"} />
         <Stat label="Dívida" value={money(debt)} tone={debt > 0 ? "warn" : undefined} sub={`${s.loans.length} empréstimo(s)`} />
         <Stat label="Valor da empresa" value={money(e.companyValue())} sub="caixa + aviões próprios + estações − dívida" />
@@ -87,7 +87,7 @@ export function Finance() {
         <p className="card px-4 py-3 text-sm text-ink-400">Os gráficos aparecem depois do primeiro dia completo de operação.</p>
       )}
 
-      <div className="grid gap-4 lg:grid-cols-2">
+      <div className="grid gap-4 cq2:grid-cols-2">
         <Section title={`Para onde vai o dinheiro (${range}d)`}>
           <div className="card px-3 py-3">
             <HBars

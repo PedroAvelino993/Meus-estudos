@@ -53,7 +53,7 @@ export function PurchaseDialog({ req, onClose }: { req: PurchaseReq; onClose: ()
         </div>
       }
     >
-      <AircraftPhoto model={m} className="-mx-5 -mt-4 mb-4 aspect-[16/8]" c1={s.id.color2} c2={s.id.color1} />
+      <AircraftPhoto model={m} className="-mx-5 -mt-4 mb-4 aspect-[16/8] max-h-[30vh]" c1={s.id.color2} c2={s.id.color1} />
       <div className="card px-3.5 py-1">
         {offer && <KV k="Fabricação" v={`${offer.buildYear} (${year - offer.buildYear} anos)`} hint={`${num(offer.hours)} horas de voo · condição ${offer.condition}%`} />}
         {offer && <KV k="Vendedor" v={offer.seller} />}

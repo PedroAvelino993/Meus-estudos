@@ -157,7 +157,7 @@ export function ModelPanel({ id, onClose }: { id: string; onClose: () => void })
     <div className="flex h-full flex-col">
       <PanelHeader kicker={`${CATEGORY_LABEL[m.category]} · ${FAMILY_LABEL[m.family]}`} title={m.name} sub={`${m.manufacturer}${owned ? ` · ${owned} na sua frota` : ""}`} onClose={onClose} />
       <div className="scroll-y flex-1">
-        <AircraftPhoto model={m} credit="full" className="aspect-[16/9] w-full" c1={s.id.color2} c2={s.id.color1} />
+        <AircraftPhoto model={m} credit="full" className="aspect-[16/9] max-h-[34vh] w-full" c1={s.id.color2} c2={s.id.color1} />
         <div className="px-4 py-4">
           <div className="mb-4 grid grid-cols-3 gap-2 text-center">
             <div className="card px-2 py-2">

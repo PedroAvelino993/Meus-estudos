@@ -53,7 +53,7 @@ export function AircraftPanel({ id, onClose }: { id: string; onClose: () => void
         onClose={onClose}
       />
       <div className="scroll-y flex-1">
-        <AircraftPhoto model={m} className="aspect-[16/9] w-full" c1={s.id.color2} c2={s.id.color1} />
+        <AircraftPhoto model={m} className="aspect-[16/9] max-h-[34vh] w-full" c1={s.id.color2} c2={s.id.color1} />
         <div className="px-4 py-4">
           <div className="mb-4 flex flex-wrap gap-1.5">
             {ac.phase === "air" && <Tag tone="cyan">Voando</Tag>}

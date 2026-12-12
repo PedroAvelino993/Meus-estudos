@@ -48,7 +48,7 @@ export function Shop() {
       </p>
 
       {tab === "new" && (
-        <div className="grid gap-3 sm:grid-cols-2">
+        <div className="grid gap-3 cq2:grid-cols-2">
           {models.map((m) => {
             const lock = e.canBuyModel(m.id);
             const owned = s.fleet.filter((a) => a.model === m.id).length;
@@ -119,11 +119,11 @@ export function Shop() {
             const m = AIRCRAFT_BY_ID[o.model];
             const lock = e.canBuyModel(o.model);
             return (
-              <div key={o.id} className={cx("card flex flex-col gap-3 overflow-hidden sm:flex-row", !lock.ok && "opacity-70")}>
-                <button className="sm:w-44" onClick={() => ui.select({ type: "model", id: m.id })}>
-                  <AircraftPhoto model={m} credit="none" className="aspect-[16/9] h-full w-full sm:aspect-auto" c1={s.id.color2} c2={s.id.color1} />
+              <div key={o.id} className={cx("card flex flex-col gap-3 overflow-hidden cq:flex-row", !lock.ok && "opacity-70")}>
+                <button className="cq:w-44" onClick={() => ui.select({ type: "model", id: m.id })}>
+                  <AircraftPhoto model={m} credit="none" className="aspect-[16/9] h-full w-full cq:aspect-auto" c1={s.id.color2} c2={s.id.color1} />
                 </button>
-                <div className="flex flex-1 flex-wrap items-center justify-between gap-3 px-3 pb-3 sm:py-3 sm:pl-0">
+                <div className="flex flex-1 flex-wrap items-center justify-between gap-3 px-3 pb-3 cq:py-3 cq:pl-0">
                   <div className="min-w-0">
                     <div className="font-semibold">{m.name}</div>
                     <div className="text-xs text-ink-400">

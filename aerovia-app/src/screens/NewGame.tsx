@@ -45,8 +45,9 @@ export function NewGame({ onStart, onImport }: { onStart: (id: Identity) => void
   };
 
   return (
-    <div className="scroll-y h-full bg-[radial-gradient(ellipse_at_top,rgba(34,211,238,0.14),transparent_55%),linear-gradient(180deg,#070b14,#05080f)]">
-      <div className="mx-auto max-w-5xl px-4 pb-16 pt-8 sm:pt-12">
+    <div className="flex h-full flex-col bg-[radial-gradient(ellipse_at_top,rgba(34,211,238,0.14),transparent_55%),linear-gradient(180deg,#070b14,#05080f)]">
+      <div className="scroll-y min-h-0 flex-1">
+      <div className="mx-auto max-w-5xl px-4 pb-8 pt-6 sm:pt-12 lg:pb-16">
         <div className="mb-8 text-center">
           <div className="inline-flex items-center gap-2 rounded-full border border-cyan-400/30 bg-cyan-400/10 px-3 py-1 text-xs font-semibold uppercase tracking-[0.18em] text-cyan-300">
             <Plane size={13} /> Simulador de companhia aérea
@@ -58,7 +59,7 @@ export function NewGame({ onStart, onImport }: { onStart: (id: Identity) => void
         </div>
 
         <div className="grid gap-5 lg:grid-cols-[1.1fr_0.9fr]">
-          <div className="glass space-y-5 rounded-2xl p-5">
+          <div className="glass cq min-w-0 space-y-5 rounded-2xl p-5">
             <div className="grid gap-3 sm:grid-cols-[1fr_120px]">
               <label className="block">
                 <span className="label">Nome da companhia</span>
@@ -114,7 +115,7 @@ export function NewGame({ onStart, onImport }: { onStart: (id: Identity) => void
 
             <div>
               <span className="label">Emblema</span>
-              <div className="mt-2 grid grid-cols-8 gap-1.5">
+              <div className="mt-2 grid grid-cols-4 gap-1.5 sm:grid-cols-8">
                 {LOGOS.map((l, i) => (
                   <button key={l.name} onClick={() => setLogo(i)} className={cx("rounded-xl border-2 p-0.5 transition", logo === i ? "border-cyan-400" : "border-transparent hover:border-white/30")} title={l.name} aria-label={`Emblema ${l.name}`}>
                     <Logo logo={i} c1={c1} c2={c2} size={44} />
@@ -173,8 +174,8 @@ export function NewGame({ onStart, onImport }: { onStart: (id: Identity) => void
                 <li>• Companhias rivais espalhadas pelo mundo</li>
               </ul>
             </div>
-            {err && <p className="text-sm text-bad">{err}</p>}
-            <button className="btn-primary w-full !py-3 text-base" onClick={start} disabled={!valid}>
+            {err && <p className="hidden text-sm text-bad lg:block">{err}</p>}
+            <button className="btn-primary hidden w-full !py-3 text-base lg:inline-flex" onClick={start} disabled={!valid}>
               <Rocket size={18} /> Fundar a companhia
             </button>
             <button className="btn-ghost w-full" onClick={() => file.current?.click()}>
@@ -195,6 +196,14 @@ export function NewGame({ onStart, onImport }: { onStart: (id: Identity) => void
             />
           </div>
         </div>
+      </div>
+      </div>
+      {/* celular e tablet: o botão de começar fica sempre visível embaixo */}
+      <div className="glass safe-bottom safe-x shrink-0 rounded-none border-x-0 border-b-0 px-4 pt-3 lg:hidden">
+        {err && <p className="mb-2 text-sm text-bad">{err}</p>}
+        <button className="btn-primary mb-3 w-full !py-3 text-base" onClick={start} disabled={!valid}>
+          <Rocket size={18} /> Fundar a companhia
+        </button>
       </div>
     </div>
   );

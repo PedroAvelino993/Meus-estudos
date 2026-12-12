@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import { useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { AIRPORT_BY_IATA } from "../data/airports";
+import { useViewport } from "../ui/layout";
 import { ledgerCosts, ledgerRevenue } from "../engine/engine";
 import type { Notice, Speed } from "../engine/types";
 import { useEngine, useGame } from "../hooks/game";
@@ -69,18 +70,6 @@ const PANEL_W: Record<Screen, number> = { overview: 440, map: 0, fleet: 600, sho
 const PLANNER_W = 470;
 const RAIL_W = 76;
 
-function useIsMobile(): boolean {
-  const q = "(max-width: 767px)";
-  const [m, setM] = useState(() => window.matchMedia(q).matches);
-  useEffect(() => {
-    const mq = window.matchMedia(q);
-    const f = () => setM(mq.matches);
-    mq.addEventListener("change", f);
-    return () => mq.removeEventListener("change", f);
-  }, []);
-  return m;
-}
-
 interface ToastItem {
   id: number;
   title: string;
@@ -103,7 +92,8 @@ const SCREENS: Record<Exclude<Screen, "map">, () => JSX.Element> = {
 
 export function Shell({ fresh, loaded }: { fresh: boolean; loaded: boolean }) {
   const engine = useEngine();
-  const mobile = useIsMobile();
+  const vp = useViewport();
+  const mobile = vp.compact;
   const [screen, setScreen] = useState<Screen>(fresh ? "overview" : mobile ? "map" : "overview");
   const [sel, setSel] = useState<Selection | null>(null);
   const [planner, setPlanner] = useState<PlannerInit | null>(fresh ? { from: engine.s.id.base } : null);
@@ -128,7 +118,10 @@ export function Shell({ fresh, loaded }: { fresh: boolean; loaded: boolean }) {
 
   const panelOpen = !!planner || screen !== "map";
   const panelW = planner ? PLANNER_W : PANEL_W[screen];
-  const panelInset = mobile ? 0 : RAIL_W + (panelOpen ? panelW + 12 : 0);
+  // No desktop o painel nunca passa da tela nem fica embaixo do painel de detalhes (direita).
+  const panelRoom = vp.w - (RAIL_W + 8) - 12 - (sel ? 412 : 0);
+  const panelWEff = Math.round(Math.max(Math.min(360, vp.w - RAIL_W - 24), Math.min(panelW, panelRoom)));
+  const panelInset = mobile ? 0 : RAIL_W + (panelOpen ? panelWEff + 12 : 0);
 
   const ui: UiApi = useMemo(
     () => ({
@@ -159,6 +152,7 @@ export function Shell({ fresh, loaded }: { fresh: boolean; loaded: boolean }) {
       preview,
       setPreview,
       panelInset,
+      compact: mobile,
       registerPick: (fn) => {
         pickRef.current = fn;
       },
@@ -217,9 +211,9 @@ export function Shell({ fresh, loaded }: { fresh: boolean; loaded: boolean }) {
 
   return (
     <UiCtx.Provider value={ui}>
-      <div className="relative h-full w-full overflow-hidden">
+      <div className="relative h-full w-full overflow-hidden overflow-clip" onScroll={(e) => { const t = e.currentTarget; if (t.scrollTop || t.scrollLeft) t.scrollTo(0, 0); }}>
         <WorldMap />
-        <TopBar onSettings={() => setSettings(true)} notifOpen={notifOpen} setNotifOpen={setNotifOpen} mobile={mobile} />
+        <TopBar onSettings={() => setSettings(true)} notifOpen={notifOpen} setNotifOpen={setNotifOpen} mobile={mobile} narrow={mobile && vp.w < 400} />
 
         {!mobile && <NavRail />}
 
@@ -227,10 +221,10 @@ export function Shell({ fresh, loaded }: { fresh: boolean; loaded: boolean }) {
         {panelOpen && (
           <div
             className={cx(
-              "glass absolute z-20 flex flex-col overflow-hidden animate-slide-in",
-              mobile ? "inset-x-0 bottom-[calc(60px+env(safe-area-inset-bottom))] top-[52px] rounded-none border-x-0" : "bottom-3 top-[68px] rounded-2xl",
+              "glass cq absolute z-20 flex flex-col overflow-hidden animate-slide-in",
+              mobile ? "inset-x-0 bottom-[calc(var(--tabs-h)+env(safe-area-inset-bottom))] top-[calc(var(--bar-h)+env(safe-area-inset-top))] rounded-none border-x-0" : "bottom-3 top-[68px] rounded-2xl",
             )}
-            style={mobile ? undefined : { left: RAIL_W + 8, width: `min(${panelW}px, calc(100vw - ${RAIL_W + 24}px))` }}
+            style={mobile ? undefined : { left: RAIL_W + 8, width: panelWEff }}
             key={planner ? "planner" : screen}
           >
             {planner ? (
@@ -238,13 +232,13 @@ export function Shell({ fresh, loaded }: { fresh: boolean; loaded: boolean }) {
             ) : (
               Current && (
                 <>
-                  <div className="flex items-center justify-between border-b border-line px-4 py-2.5">
-                    <h2 className="font-display text-xl font-semibold">{title}</h2>
+                  <div className="flex items-center justify-between border-b border-line px-4 py-2.5 [@media(max-height:499px)]:py-1">
+                    <h2 className="font-display text-xl font-semibold [@media(max-height:499px)]:text-lg">{title}</h2>
                     <button className="rounded-lg p-2 text-ink-300 hover:bg-white/10 hover:text-white" onClick={() => setScreen("map")} aria-label="Fechar painel e ver o mapa" title="Ver o mapa">
                       <X size={18} />
                     </button>
                   </div>
-                  <div className="scroll-y flex-1 px-4 py-4">
+                  <div className="scroll-y flex-1 px-4 py-4 [@media(max-height:499px)]:py-3">
                     <Current />
                   </div>
                 </>
@@ -257,19 +251,19 @@ export function Shell({ fresh, loaded }: { fresh: boolean; loaded: boolean }) {
         {sel && (
           <div
             className={cx(
-              "glass z-40 flex flex-col overflow-hidden",
-              mobile ? "fixed inset-x-0 bottom-[calc(60px+env(safe-area-inset-bottom))] top-[14dvh] rounded-t-2xl animate-slide-up" : "absolute bottom-3 right-3 top-[68px] w-[400px] max-w-[calc(100vw-100px)] rounded-2xl animate-slide-in",
+              "glass cq z-40 flex flex-col overflow-hidden",
+              mobile ? "fixed inset-x-0 bottom-[calc(var(--tabs-h)+env(safe-area-inset-bottom))] top-[max(14dvh,calc(var(--bar-h)+env(safe-area-inset-top)))] rounded-t-2xl animate-slide-up" : "absolute bottom-3 right-3 top-[68px] w-[400px] max-w-[calc(100vw-100px)] rounded-2xl animate-slide-in",
             )}
             key={sel.type + sel.id + (sel.type === "comproute" ? sel.a + sel.b : "")}
           >
-            {mobile && <div className="mx-auto mt-2 h-1 w-10 shrink-0 rounded-full bg-white/25" />}
+            {mobile && <div className="mx-auto mt-2 h-1 w-10 shrink-0 rounded-full bg-white/25 [@media(max-height:499px)]:hidden" />}
             <SelectionPanel sel={sel} onClose={() => setSel(null)} />
           </div>
         )}
 
         {mobile && <BottomTabs more={more} setMore={setMore} onSettings={() => setSettings(true)} />}
 
-        <Toasts toasts={toasts} dismiss={(id) => setToasts((t) => t.filter((x) => x.id !== id))} place={mobile ? undefined : toastPlace(panelInset, !!sel)} />
+        <Toasts toasts={toasts} dismiss={(id) => setToasts((t) => t.filter((x) => x.id !== id))} place={mobile ? undefined : toastPlace(panelInset, !!sel, vp.w)} max={vp.h < 500 ? 1 : mobile ? 2 : 3} />
         {settings && <SettingsModal onClose={() => setSettings(false)} />}
         <GameOver />
       </div>
@@ -303,7 +297,7 @@ const SPEEDS: { v: Speed; label: ReactNode; title: string }[] = [
   { v: 10, label: "10x", title: "Velocidade 10x (tecla 4)" },
 ];
 
-function SpeedControl({ compact }: { compact?: boolean }) {
+function SpeedControl({ compact, narrow }: { compact?: boolean; narrow?: boolean }) {
   const { e, s } = useGame();
   return (
     <div className="flex items-center rounded-lg border border-line bg-night-850 p-0.5" role="group" aria-label="Velocidade do jogo">
@@ -316,7 +310,7 @@ function SpeedControl({ compact }: { compact?: boolean }) {
           onClick={() => e.setSpeed(x.v)}
           className={cx(
             "flex items-center justify-center rounded-md font-mono font-semibold transition",
-            compact ? "h-7 min-w-[28px] px-1 text-[11px]" : "h-8 min-w-[36px] px-1.5 text-xs",
+            narrow ? "h-7 min-w-[25px] px-0.5 text-[11px]" : compact ? "h-7 min-w-[28px] px-1 text-[11px]" : "h-8 min-w-[36px] px-1.5 text-xs",
             s.speed === x.v ? (x.v === 0 ? "bg-amber-400 text-night-950" : "bg-cyan-400 text-night-950") : "text-ink-300 hover:bg-white/10 hover:text-white",
           )}
         >
@@ -327,7 +321,7 @@ function SpeedControl({ compact }: { compact?: boolean }) {
   );
 }
 
-function TopBar({ onSettings, notifOpen, setNotifOpen, mobile }: { onSettings: () => void; notifOpen: boolean; setNotifOpen: (v: boolean) => void; mobile: boolean }) {
+function TopBar({ onSettings, notifOpen, setNotifOpen, mobile, narrow }: { onSettings: () => void; notifOpen: boolean; setNotifOpen: (v: boolean) => void; mobile: boolean; narrow: boolean }) {
   const { e, s } = useGame();
   const info = e.levelInfo();
   const today = ledgerRevenue(s.ledger) - ledgerCosts(s.ledger);
@@ -335,8 +329,8 @@ function TopBar({ onSettings, notifOpen, setNotifOpen, mobile }: { onSettings: (
   const ui = useUiSafe();
   return (
     <>
-      <header className="glass safe-top absolute inset-x-0 top-0 z-30 flex h-[52px] items-center gap-2 rounded-none border-x-0 border-t-0 px-2 md:h-14 md:gap-3 md:px-3">
-        <button className="flex min-w-0 items-center gap-2" onClick={() => ui?.go("overview")} aria-label="Visão geral">
+      <header className={cx("glass safe-top absolute inset-x-0 top-0 z-30 flex items-center overflow-hidden whitespace-nowrap rounded-none border-x-0 border-t-0", mobile ? "h-[calc(var(--bar-h)+env(safe-area-inset-top))] px-2" : "h-14 gap-3 px-3", narrow ? "gap-1.5" : "gap-2")}>
+        <button className={cx("min-w-0 items-center gap-2", narrow ? "hidden" : "flex")} onClick={() => ui?.go("overview")} aria-label="Visão geral">
           <Logo logo={s.id.logo} c1={s.id.color1} c2={s.id.color2} size={mobile ? 30 : 36} />
           {!mobile && (
             <div className="min-w-0 text-left">
@@ -347,16 +341,16 @@ function TopBar({ onSettings, notifOpen, setNotifOpen, mobile }: { onSettings: (
             </div>
           )}
         </button>
-        <div className={cx("flex items-center gap-2", mobile ? "ml-auto" : "ml-4")}>
+        <div className={cx("flex items-center", narrow ? "gap-1.5" : "gap-2", mobile ? (narrow ? "" : "ml-auto") : "ml-4")}>
           <div className="text-right leading-tight">
-            <div className="font-mono text-[15px] font-semibold md:text-base">{clock(s.time)}</div>
+            <div className={cx("font-mono font-semibold", mobile ? "text-[15px]" : "text-base")}>{clock(s.time)}</div>
             <div className="text-[10.5px] text-ink-400">{mobile ? shortDate(s.time) : dateStr(s.time, true)}</div>
           </div>
-          <SpeedControl compact={mobile} />
+          <SpeedControl compact={mobile} narrow={narrow} />
         </div>
-        <div className={cx("flex items-center gap-2", !mobile && "ml-auto")}>
+        <div className={cx("flex items-center", narrow ? "ml-auto gap-1" : "gap-2", !mobile && "ml-auto")}>
           <button className="text-right leading-tight" onClick={() => ui?.go("finance")} aria-label="Finanças">
-            <div className={cx("num text-[15px] font-semibold md:text-lg", s.cash < 0 && "text-bad")}>{money(s.cash)}</div>
+            <div className={cx("num font-semibold", mobile ? "text-[15px]" : "text-lg", s.cash < 0 && "text-bad")}>{money(s.cash)}</div>
             <div className={cx("text-[10.5px]", today >= 0 ? "text-emerald-300/90" : "text-red-300/90")}>{mobile ? money(today, { sign: true }) : `hoje ${money(today, { sign: true })}`}</div>
           </button>
           {!mobile && (
@@ -370,7 +364,7 @@ function TopBar({ onSettings, notifOpen, setNotifOpen, mobile }: { onSettings: (
               </div>
             </div>
           )}
-          <button className="relative rounded-lg p-2 text-ink-200 hover:bg-white/10" onClick={() => setNotifOpen(!notifOpen)} aria-label={`Notificações (${unread} novas)`}>
+          <button className={cx("relative rounded-lg text-ink-200 hover:bg-white/10", narrow ? "p-1.5" : "p-2")} onClick={() => setNotifOpen(!notifOpen)} aria-label={`Notificações (${unread} novas)`}>
             <Bell size={18} />
             {unread > 0 && <span className="absolute right-1 top-1 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-amber-400 px-1 text-[10px] font-bold text-night-950">{unread > 99 ? "99+" : unread}</span>}
           </button>
@@ -397,7 +391,7 @@ function Notifications({ onClose, mobile }: { onClose: () => void; mobile: boole
   return (
     <>
       <div className="fixed inset-0 z-40" onPointerDown={onClose} />
-      <div className={cx("glass fixed z-50 flex flex-col overflow-hidden animate-fade-in", mobile ? "inset-x-2 bottom-[calc(64px+env(safe-area-inset-bottom))] top-[56px] rounded-2xl" : "right-3 top-[64px] max-h-[72vh] w-[400px] rounded-2xl")}>
+      <div className={cx("glass fixed z-50 flex flex-col overflow-hidden animate-fade-in", mobile ? "inset-x-2 bottom-[calc(var(--tabs-h)+4px+env(safe-area-inset-bottom))] top-[calc(var(--bar-h)+4px+env(safe-area-inset-top))] rounded-2xl" : "right-3 top-[64px] max-h-[72vh] w-[400px] rounded-2xl")}>
         <div className="flex items-center justify-between border-b border-line px-4 py-2.5">
           <h3 className="font-display text-lg font-semibold">Notificações</h3>
           <div className="flex items-center gap-1">
@@ -456,7 +450,7 @@ function NavRail() {
   const ui = useUiSafe()!;
   const badges = useBadges();
   return (
-    <nav className="glass absolute bottom-3 left-2 top-[68px] z-30 flex w-[68px] flex-col items-center gap-0.5 rounded-2xl py-2" aria-label="Menu principal">
+    <nav className="glass no-scrollbar absolute bottom-3 left-2 top-[68px] z-30 flex w-[68px] flex-col items-center gap-0.5 overflow-y-auto rounded-2xl py-2" aria-label="Menu principal">
       {NAV.map((n) => {
         const on = ui.screen === n.id && !ui.planner;
         const b = badges[n.id];
@@ -467,12 +461,12 @@ function NavRail() {
               ui.closePlanner();
               ui.go(n.id);
             }}
-            className={cx("relative flex w-[60px] flex-col items-center gap-0.5 rounded-xl py-1.5 text-[10px] font-medium transition", on ? "bg-cyan-400/15 text-cyan-300" : "text-ink-300 hover:bg-white/5 hover:text-white")}
+            className={cx("relative flex w-[60px] shrink-0 flex-col items-center gap-0.5 rounded-xl py-1.5 text-[10px] font-medium transition [@media(max-height:639px)]:py-2", on ? "bg-cyan-400/15 text-cyan-300" : "text-ink-300 hover:bg-white/5 hover:text-white")}
             aria-current={on ? "page" : undefined}
             title={n.title}
           >
             <n.icon size={19} />
-            <span className="w-full truncate px-0.5 text-center">{n.label}</span>
+            <span className="w-full truncate px-0.5 text-center [@media(max-height:639px)]:hidden">{n.label}</span>
             {!!b && <span className="absolute right-2 top-1 h-2 w-2 rounded-full bg-amber-400" />}
           </button>
         );
@@ -491,7 +485,7 @@ function BottomTabs({ more, setMore, onSettings }: { more: boolean; setMore: (v:
       {more && (
         <>
           <div className="fixed inset-0 z-40 bg-black/50" onPointerDown={() => setMore(false)} />
-          <div className="glass fixed inset-x-2 bottom-[calc(66px+env(safe-area-inset-bottom))] z-50 grid grid-cols-3 gap-1.5 rounded-2xl p-2 animate-slide-up">
+          <div className="glass fixed inset-x-2 bottom-[calc(var(--tabs-h)+6px+env(safe-area-inset-bottom))] z-50 grid grid-cols-3 gap-1.5 rounded-2xl p-2 animate-slide-up [@media(max-height:499px)]:grid-cols-7">
             {rest.map((n) => (
               <button
                 key={n.id}
@@ -499,7 +493,7 @@ function BottomTabs({ more, setMore, onSettings }: { more: boolean; setMore: (v:
                   ui.closePlanner();
                   ui.go(n.id);
                 }}
-                className={cx("flex flex-col items-center gap-1 rounded-xl px-1 py-3 text-xs", ui.screen === n.id ? "bg-cyan-400/15 text-cyan-300" : "text-ink-200 hover:bg-white/5")}
+                className={cx("flex flex-col items-center gap-1 rounded-xl px-1 py-3 text-xs [@media(max-height:499px)]:py-2", ui.screen === n.id ? "bg-cyan-400/15 text-cyan-300" : "text-ink-200 hover:bg-white/5")}
               >
                 <n.icon size={20} />
                 {n.title}
@@ -510,7 +504,7 @@ function BottomTabs({ more, setMore, onSettings }: { more: boolean; setMore: (v:
                 setMore(false);
                 onSettings();
               }}
-              className="flex flex-col items-center gap-1 rounded-xl px-1 py-3 text-xs text-ink-200 hover:bg-white/5"
+              className="flex flex-col items-center gap-1 rounded-xl px-1 py-3 text-xs text-ink-200 hover:bg-white/5 [@media(max-height:499px)]:py-2"
             >
               <SettingsIcon size={20} />
               Configurações
@@ -518,7 +512,7 @@ function BottomTabs({ more, setMore, onSettings }: { more: boolean; setMore: (v:
           </div>
         </>
       )}
-      <nav className="glass safe-bottom fixed inset-x-0 bottom-0 z-50 grid grid-cols-5 rounded-none border-x-0 border-b-0" aria-label="Menu principal">
+      <nav className="glass safe-bottom safe-x fixed inset-x-0 bottom-0 z-50 grid grid-cols-5 rounded-none border-x-0 border-b-0" aria-label="Menu principal">
         {main.map((id) => {
           const n = NAV.find((x) => x.id === id)!;
           const on = ui.screen === id && !ui.planner && !more;
@@ -529,7 +523,7 @@ function BottomTabs({ more, setMore, onSettings }: { more: boolean; setMore: (v:
                 ui.closePlanner();
                 ui.go(id);
               }}
-              className={cx("relative flex h-[60px] flex-col items-center justify-center gap-0.5 text-[10.5px] font-medium", on ? "text-cyan-300" : "text-ink-300")}
+              className={cx("relative flex h-[var(--tabs-h)] flex-col items-center justify-center gap-0.5 text-[10.5px] font-medium [@media(max-height:499px)]:flex-row [@media(max-height:499px)]:gap-2 [@media(max-height:499px)]:text-xs", on ? "text-cyan-300" : "text-ink-300")}
             >
               <n.icon size={20} />
               {n.label}
@@ -537,7 +531,7 @@ function BottomTabs({ more, setMore, onSettings }: { more: boolean; setMore: (v:
             </button>
           );
         })}
-        <button onClick={() => setMore(!more)} className={cx("flex h-[60px] flex-col items-center justify-center gap-0.5 text-[10.5px] font-medium", more || !main.includes(ui.screen) ? "text-cyan-300" : "text-ink-300")}>
+        <button onClick={() => setMore(!more)} className={cx("flex h-[var(--tabs-h)] flex-col items-center justify-center gap-0.5 text-[10.5px] font-medium [@media(max-height:499px)]:flex-row [@media(max-height:499px)]:gap-2 [@media(max-height:499px)]:text-xs", more || !main.includes(ui.screen) ? "text-cyan-300" : "text-ink-300")}>
           <MoreHorizontal size={20} />
           Mais
         </button>
@@ -548,18 +542,18 @@ function BottomTabs({ more, setMore, onSettings }: { more: boolean; setMore: (v:
 
 // ───────────────────────── avisos rápidos ─────────────────────────
 /** Posição dos avisos no desktop: na área livre do mapa; se ela for estreita, sobre o painel da esquerda. */
-function toastPlace(panelInset: number, drawer: boolean): { left: number; width: number } {
-  const free = window.innerWidth - panelInset - (drawer ? 412 : 0) - 24;
+function toastPlace(panelInset: number, drawer: boolean, vw: number): { left: number; width: number } {
+  const free = vw - panelInset - (drawer ? 412 : 0) - 24;
   if (free >= 300) return { left: panelInset + 12, width: Math.min(360, free) };
   return { left: RAIL_W + 20, width: 340 };
 }
 
-function Toasts({ toasts, dismiss, place }: { toasts: ToastItem[]; dismiss: (id: number) => void; place?: { left: number; width: number } }) {
+function Toasts({ toasts, dismiss, place, max = 3 }: { toasts: ToastItem[]; dismiss: (id: number) => void; place?: { left: number; width: number }; max?: number }) {
   const ui = useUiSafe();
   if (!toasts.length) return null;
   return (
-    <div className={cx("pointer-events-none fixed z-[70] flex flex-col gap-2", !place ? "inset-x-2 top-[58px]" : "bottom-4")} style={place} aria-live="polite">
-      {toasts.map((t) => {
+    <div className={cx("pointer-events-none fixed z-[70] flex flex-col gap-2", !place ? "inset-x-2 top-[calc(var(--bar-h)+6px+env(safe-area-inset-top))] sm:right-auto sm:w-[400px]" : "bottom-4")} style={place} aria-live="polite">
+      {toasts.slice(-max).map((t) => {
         const Icon = t.notice ? NOTICE_ICON[t.notice.kind] : null;
         return (
           <button

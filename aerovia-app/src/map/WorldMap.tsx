@@ -22,6 +22,7 @@ import { interpolate } from "../engine/geo";
 import type { GameState } from "../engine/types";
 import { useEngine } from "../hooks/game";
 import { useUi, type Selection } from "../hooks/ui";
+import { isCompact } from "../ui/layout";
 import { cx } from "../ui/kit";
 import { mapApi } from "./mapApi";
 
@@ -183,7 +184,7 @@ export function WorldMap() {
     let servedSet110 = new Set<number>();
     let servedSet50 = new Set<number>();
 
-    const isMobile = () => W < 768;
+    const isMobile = () => isCompact();
     const freeLeft = () => (isMobile() ? 0 : uiRef.current.panelInset);
     const freeRight = () => (isMobile() || !uiRef.current.sel ? 0 : 412);
 
@@ -206,7 +207,7 @@ export function WorldMap() {
       cv.style.height = `${H}px`;
       if (!initialized) {
         const b = AIRPORT_BY_IATA[engine.s.id.base];
-        const span = W < 768 ? 34 : 62;
+        const span = isCompact() ? 34 : 62;
         const fl = freeLeft();
         view = centerOn(b.lon, b.lat, (W - fl) / (span * RAD));
         initialized = true;
@@ -749,12 +750,13 @@ export function WorldMap() {
           {hover.hit.sub && <div className="text-ink-400">{hover.hit.sub}</div>}
         </div>
       )}
-      <MapControls engineRef={engine} layersOpen={layersOpen} setLayersOpen={setLayersOpen} toggle={toggle} legend={legend} setLegend={setLegend} />
+      <MapControls compact={ui.compact} engineRef={engine} layersOpen={layersOpen} setLayersOpen={setLayersOpen} toggle={toggle} legend={legend} setLegend={setLegend} />
     </div>
   );
 }
 
 function MapControls({
+  compact,
   engineRef,
   layersOpen,
   setLayersOpen,
@@ -762,6 +764,7 @@ function MapControls({
   legend,
   setLegend,
 }: {
+  compact: boolean;
   engineRef: GameEngine;
   layersOpen: boolean;
   setLayersOpen: (v: boolean) => void;
@@ -773,7 +776,7 @@ function MapControls({
   const btn = "flex h-9 w-9 items-center justify-center rounded-lg text-ink-200 hover:bg-white/10 hover:text-white";
   return (
     <>
-      <div className="glass absolute bottom-[calc(76px+env(safe-area-inset-bottom))] right-3 z-20 flex flex-col rounded-xl p-1 md:bottom-4 md:right-4">
+      <div className={cx("glass absolute z-20 flex flex-col rounded-xl p-1", compact ? "bottom-[calc(var(--tabs-h)+8px+env(safe-area-inset-bottom))] right-2 [@media(max-height:499px)]:flex-row" : "bottom-4 right-4")}>
         <button className={btn} onClick={() => mapApi.zoomBy?.(1.8)} aria-label="Aproximar">
           <Plus size={17} />
         </button>
@@ -799,7 +802,7 @@ function MapControls({
         </button>
       </div>
       {layersOpen && (
-        <div className="glass absolute bottom-[calc(76px+env(safe-area-inset-bottom))] right-[60px] z-20 w-56 rounded-xl p-2 text-sm animate-fade-in md:bottom-4 md:right-[68px]">
+        <div className={cx("glass absolute z-20 w-56 rounded-xl p-2 text-sm animate-fade-in", compact ? "bottom-[calc(var(--tabs-h)+8px+env(safe-area-inset-bottom))] right-[56px] [@media(max-height:499px)]:bottom-[calc(var(--tabs-h)+58px+env(safe-area-inset-bottom))] [@media(max-height:499px)]:right-2" : "bottom-4 right-[68px]")}>
           <div className="label px-2 pb-1">Camadas</div>
           {(
             [
@@ -816,7 +819,7 @@ function MapControls({
         </div>
       )}
       {legend && (
-        <div className="glass absolute bottom-[calc(76px+env(safe-area-inset-bottom))] left-3 z-20 w-60 rounded-xl p-3 text-xs animate-fade-in md:bottom-4 md:left-auto md:right-[68px]">
+        <div className={cx("glass scroll-y absolute z-20 max-h-[calc(100%-140px)] w-60 rounded-xl p-3 text-xs animate-fade-in", compact ? "bottom-[calc(var(--tabs-h)+8px+env(safe-area-inset-bottom))] left-2" : "bottom-4 right-[68px]")}>
           <div className="label mb-2">Legenda</div>
           <ul className="space-y-1.5 text-ink-300">
             <li className="flex items-center gap-2">

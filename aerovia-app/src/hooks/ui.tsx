@@ -33,6 +33,8 @@ export interface UiApi {
   setPreview: (p: { a: string; b: string } | null) => void;
   /** Largura (px) coberta pelo painel lateral no desktop, para centralizar o mapa na área livre. */
   panelInset: number;
+  /** Layout compacto (celular/tablet): abas embaixo e painéis em tela cheia. */
+  compact: boolean;
   /** Enquanto o planejador está aberto, clicar num aeroporto do mapa escolhe o destino. */
   registerPick: (fn: ((iata: string) => void) | null) => void;
   /** Navega até o alvo de uma notificação. */

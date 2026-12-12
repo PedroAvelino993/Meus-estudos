@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
 
 /** Cores validadas para tema escuro (superfície #0d1524). */
 export const SERIES = { a: "#0ea5e9", b: "#d97706" };
@@ -6,8 +6,10 @@ export const SERIES = { a: "#0ea5e9", b: "#d97706" };
 function useWidth<T extends HTMLElement>(): [React.RefObject<T>, number] {
   const ref = useRef<T>(null);
   const [w, setW] = useState(600);
-  useEffect(() => {
+  // mede antes de desenhar: o gráfico nunca nasce mais largo que o painel
+  useLayoutEffect(() => {
     if (!ref.current) return;
+    setW(Math.max(200, ref.current.clientWidth));
     const ro = new ResizeObserver((e) => setW(Math.max(200, e[0].contentRect.width)));
     ro.observe(ref.current);
     return () => ro.disconnect();
@@ -205,7 +207,7 @@ export function HBars({ items, format }: { items: { label: string; value: number
   return (
     <div className="space-y-1.5">
       {items.map((i) => (
-        <div key={i.label} className="grid grid-cols-[120px_1fr_auto] items-center gap-2 text-xs sm:grid-cols-[170px_1fr_auto]">
+        <div key={i.label} className="grid grid-cols-[120px_1fr_auto] items-center gap-2 text-xs cq:grid-cols-[170px_1fr_auto]">
           <span className="truncate text-ink-300">{i.label}</span>
           <div className="h-2.5 overflow-hidden rounded-r bg-white/5">
             <div className="h-full rounded-r" style={{ width: `${(Math.abs(i.value) / max) * 100}%`, background: SERIES.b }} />

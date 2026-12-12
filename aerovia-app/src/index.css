@@ -4,16 +4,34 @@
 
 :root {
   color-scheme: dark;
+  /* alturas da barra do topo e das abas (layout compacto) */
+  --bar-h: 52px;
+  --tabs-h: 60px;
   --c1: #22d3ee;
   --c2: #ffffff;
 }
 
+/* A página é uma tela fixa: não rola, não "escorrega" e não dá zoom de pinça.
+   (O mapa tem o próprio zoom; os painéis rolam por dentro.) */
 html,
-body,
-#root {
+body {
+  position: fixed;
+  inset: 0;
   height: 100%;
+  width: 100%;
   overflow: hidden;
+  overflow: clip;
   overscroll-behavior: none;
+  touch-action: pan-x pan-y;
+}
+#root {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  overflow: clip;
+  /* celular deitado: nada fica embaixo do entalhe da câmera */
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
 }
 
 body {
@@ -113,4 +131,25 @@ input[type="range"]::-moz-range-thumb {
 }
 .safe-top {
   padding-top: env(safe-area-inset-top);
+}
+.safe-x {
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+}
+/* celular deitado: barra e abas mais baixas para sobrar espaço para o conteúdo */
+@media (max-height: 499px) {
+  :root {
+    --bar-h: 44px;
+    --tabs-h: 46px;
+  }
+}
+/* o layout interno dos painéis segue a largura do painel */
+.cq {
+  container-type: inline-size;
+}
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
