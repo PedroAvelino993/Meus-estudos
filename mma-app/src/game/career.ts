@@ -3,8 +3,9 @@
 import type { Appearance } from "../art/appearance";
 import { BRANDS, brandById } from "../art/logos";
 import { ATTR_KEYS, simulateFight, type Attrs, type FightResult, type Plan, type Style } from "../fight/engine";
-import { DIVISIONS, LEGENDS, ORGS, orgById } from "./data";
-import { appOf, attrAvg, clamp, fighterIn, genAttrs, genFighter, legendFighter, pick, randInt, rng, type Rng } from "./gen";
+import { DIVISIONS, ORGS, orgById } from "./data";
+import { appOf, attrAvg, clamp, fighterIn, genAttrs, genFighter, pick, randInt, rng, type Rng } from "./gen";
+import { realFighter, rosterFor } from "./roster";
 import { FAN_HANDLES, hater, lossPost, MEDIA, rivalTaunt, selfPost, winPost } from "./text";
 import type { Career, CareerEvent, Coach, ContractOffer, Fighter, FightOffer, Player, Post, PostFight, SponsorDeal } from "./types";
 
@@ -49,6 +50,7 @@ export function nameOf(_c: Career | null, f: Fighter) {
   return `${f.first} ${f.last}`;
 }
 export function lastOf(f: Fighter) {
+  if (!NAMES[f.id]?.split("|")[0].trim()) return f.last.replace(/ Jr\.$/, "");
   const n = nameOf(null, f).split(" ");
   return n[n.length - 1];
 }
@@ -57,6 +59,8 @@ export function nickOf(f: Fighter) {
   if (o && o.includes("|") && o.split("|")[1].trim()) return o.split("|")[1].trim();
   return f.nick;
 }
+/** Perfil (fictício) do lutador na rede social do jogo. */
+export const handleOf = (f: Fighter) => "@" + lastOf(f).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9_]/g, "");
 export const recStr = (f: Fighter) => `${f.rec.w}-${f.rec.l}-${f.rec.d}`;
 
 // ------------------------------------------------------------------ criação
@@ -78,10 +82,13 @@ export function newCareer(inp: NewPlayerInput, seed = Math.floor(Math.random() *
     nextEventWeek: {},
     uid: 0,
   };
-  // NPCs por organização
+  // elenco real do UFC na organização principal (campeão, top 15 e lendas da categoria)
+  const real = rosterFor(inp.div);
+  for (const { def } of real) c.fighters[def.id] = realFighter(def, inp.div, "zen");
+  // NPCs gerados completam as organizações
   const levels: Record<string, [number, number]> = { reg: [33, 49], iron: [45, 60], gcs: [55, 71], zen: [64, 84] };
   for (const o of ORGS) {
-    const n = o.size;
+    const n = o.id === "zen" ? Math.max(0, o.size - real.length) : o.size;
     for (let i = 0; i < n; i++) {
       const id = uid(c, "n");
       const lv = levels[o.id][0] + R() * (levels[o.id][1] - levels[o.id][0]);
@@ -89,17 +96,13 @@ export function newCareer(inp: NewPlayerInput, seed = Math.floor(Math.random() *
     }
     c.nextEventWeek[o.id] = 1 + Math.floor(R() * o.events);
   }
-  // lendas desta categoria
-  LEGENDS.forEach((L, i) => {
-    if (L.div !== inp.div) return;
-    const id = `L${i}`;
-    c.fighters[id] = legendFighter(id, L);
-  });
-  // campeões
+  // campeões (na principal, o campeão real da categoria)
+  const realChamp = real.find((x) => x.rank === 0)?.def;
   for (const o of ORGS) {
     const list = orgFighters(c, o.id).sort((a, b) => b.rating - a.rating);
-    c.champs[o.id] = list[0]?.id ?? null;
-    if (list[0]) list[0].titleDefs = randInt(R, 0, o.id === "zen" ? 4 : 2);
+    const champ = o.id === "zen" && realChamp ? c.fighters[realChamp.id] : list[0];
+    c.champs[o.id] = champ?.id ?? null;
+    if (champ) champ.titleDefs = o.id === "zen" && realChamp ? realChamp.titleDefs : randInt(R, 0, 2);
   }
   // jogador
   const startLevel = 36 + (inp.age - 18) * 1.1;
@@ -300,7 +303,7 @@ export function acceptOffer(c: Career, id: string): string {
     if (o.title) pl.titleShots++;
     // o próximo adversário provoca às vezes
     if (opp.trash || R() < 0.25) {
-      post(c, "rival", nameOf(c, opp), `@${opp.last.toLowerCase()}`, rivalTaunt(R, player(c).last), 200 + opp.pop * 50);
+      post(c, "rival", nameOf(c, opp), handleOf(opp), rivalTaunt(R, player(c).last), 200 + opp.pop * 50);
     }
     return `Luta aceita! Faltam ${o.weeks} semanas.`;
   }
@@ -559,7 +562,9 @@ function yearPass(c: Career) {
     }
     if (f.age > 33) f.chin = clamp(f.chin - 2, 20, 99);
     // aposentadoria de NPCs
-    if (f.id !== "player" && ((f.age >= 36 && r() < 0.3) || (f.age >= 39 && r() < 0.7))) {
+    // (os lutadores reais costumam seguir lutando até perto dos 40)
+    const quits = f.real ? (f.age >= 38 && r() < 0.25) || (f.age >= 41 && r() < 0.6) : (f.age >= 36 && r() < 0.3) || (f.age >= 39 && r() < 0.7);
+    if (f.id !== "player" && quits) {
       f.retired = true;
       if (c.champs[f.org] === f.id) {
         c.champs[f.org] = null;
@@ -893,7 +898,7 @@ export function resolveEvent(c: Career, id: string, choice: string): string {
       pl.rivals[opp.id] = (pl.rivals[opp.id] ?? 0) + 2;
       if (pl.booking) pl.booking.purse = Math.round(pl.booking.purse * 1.1);
       post(c, "midia", MEDIA[1].name, MEDIA[1].handle, `🔥 ${name} provoca ${nameOf(c, opp)}: "vai dormir cedo"`, 300 + pop * 80);
-      post(c, "rival", nameOf(c, opp), `@${opp.last.toLowerCase()}`, `Fala muito. Na luta a gente vê.`, 100 + opp.pop * 30);
+      post(c, "rival", nameOf(c, opp), handleOf(opp), `Fala muito. Na luta a gente vê.`, 100 + opp.pop * 30);
       return "Viralizou! A luta ficou maior (bolsa +10%) e nasceu uma rivalidade.";
     }
     case "provocacao": {

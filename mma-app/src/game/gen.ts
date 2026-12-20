@@ -1,7 +1,7 @@
 // Geração de lutadores: nomes, aparência coerente com o país, atributos por estilo e nível.
 import { bodyScaleForDivision, DEFAULT_APPEARANCE, KIT_COLORS, GLOVE_COLORS, type Appearance, type BodyType } from "../art/appearance";
 import { ATTR_KEYS, mulberry, type Attrs, type FighterIn, type Style } from "../fight/engine";
-import { COUNTRY_WEIGHTS, NAMES, NICKS, STYLE_PROFILE, type LegendDef } from "./data";
+import { COUNTRY_WEIGHTS, NAMES, NICKS, STYLE_PROFILE } from "./data";
 import type { Fighter } from "./types";
 
 export type Rng = () => number;
@@ -147,63 +147,6 @@ export function genFighter(id: string, seed: number, div: number, level: number,
     streak: 0,
     lastWeek: -randInt(r, 2, 16),
     injury: 0,
-    log: [],
-  };
-}
-
-export function legendFighter(id: string, L: LegendDef): Fighter {
-  const r = rng(L.first.length * 977 + L.last.length * 31 + L.div);
-  const attrs = genAttrs(r, L.style, L.level, L.extra);
-  const sc = bodyScaleForDivision(L.div);
-  const app: Appearance = {
-    ...DEFAULT_APPEARANCE,
-    skin: L.look.skin,
-    hair: L.look.hair,
-    beard: L.look.beard,
-    hairColor: L.look.hairColor ?? 0,
-    beardColor: L.look.beardColor ?? L.look.hairColor ?? 0,
-    body: L.look.body ?? "atletico",
-    tattoos: L.look.tattoos ?? [],
-    shortBase: L.look.shortBase,
-    shortAccent: L.look.shortAccent,
-    shortPattern: L.look.pattern,
-    flag: L.country,
-    height: sc.height,
-    bulk: sc.bulk,
-    face: (L.first.length + L.last.length) % 5,
-    nose: L.style === "boxeador" || L.style === "trocador" ? 3 : L.last.length % 5,
-    eyes: L.last.length % 4,
-    brows: L.style === "wrestler" ? 3 : 1,
-    cauliflower: L.style === "wrestler" || L.style === "sambo" || L.style === "bjj",
-    walkout: { kind: "moletom", color: L.look.shortBase },
-  };
-  const w = Math.round(14 + (L.level - 80) * 1.2 + (L.age - 26) * 1.1);
-  const l = Math.max(0, Math.round((L.age - 26) * 0.35));
-  const ko = Math.round(w * (L.style === "trocador" || L.style === "kickboxer" || L.style === "muaythai" ? 0.55 : 0.25));
-  const sub = Math.round(w * (L.style === "bjj" ? 0.6 : L.style === "sambo" ? 0.35 : 0.1));
-  return {
-    id,
-    first: L.first,
-    last: L.last,
-    nick: L.nick,
-    country: L.country,
-    age: L.age,
-    div: L.div,
-    style: L.style,
-    attrs,
-    chin: L.chin,
-    potential: L.level + 2,
-    appSeed: 0,
-    app,
-    rec: { w, l, d: 0, ko, sub, dec: Math.max(0, w - ko - sub) },
-    org: "zen",
-    rating: 1000 + (L.level - 50) * 14 + w * 4 + 120,
-    pop: clamp(Math.round(55 + (L.level - 80) * 3 + (L.trash ? 10 : 0)), 40, 98),
-    streak: 3,
-    lastWeek: -4,
-    injury: 0,
-    legend: true,
-    trash: L.trash,
     log: [],
   };
 }

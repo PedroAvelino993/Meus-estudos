@@ -20,8 +20,15 @@ Jogo de carreira de MMA em 2D para navegador (celular e computador). Publicado e
   com carreiras próprias, idade a partir dos 30, lesões, dispensa após sequência de derrotas. A aposentadoria (a qualquer
   momento, ou obrigatória aos 42) mostra o resumo e o legado: Lutador comum, Campeão, Lenda ou Um dos maiores de todos os tempos.
 
-Todos os nomes são fictícios. Em Configurações › Editar nomes dá para trocar o nome de qualquer lenda, campeão, rival ou
-organização.
+**Lutadores reais:** a liga principal começa com o elenco real do UFC na categoria escolhida: o campeão e o top 15 dos
+rankings oficiais de 15/12/2026 (fonte: Wikipédia), com idade, cartel, sequência de vitórias e defesas de cinturão reais.
+Também entram lendas no auge: Khabib Nurmagomedov, Conor McGregor, José Aldo, Georges St-Pierre, Anderson Silva, Jon Jones,
+Daniel Cormier, Stipe Miocic, Demetrious Johnson e Dominick Cruz. Os atributos e o visual (arte estilizada) são uma
+interpretação do jogo. Com o tempo eles envelhecem, perdem rendimento e se aposentam, e novos talentos sobem das ligas menores.
+Os dados ficam em `src/game/roster.ts`.
+
+Organizações, marcas e os demais lutadores são fictícios. Em Configurações › Editar nomes dá para trocar o nome de qualquer
+lutador ou organização (por exemplo, chamar o Zenith FC de UFC).
 
 ## Desenvolvimento
 
@@ -38,4 +45,4 @@ npm run e2e        # testa a versão gerada no celular, celular deitado e comput
 - `src/game/` — carreira: mundo de lutadores, ranking, ofertas, treino, patrocínio, eventos, rede social e salvamento.
 - `src/ui/` — telas (menu, criação, central, luta, pós-luta, aposentadoria) e janelas.
 
-Rotas de teste: `?gallery`, `?gallery=duo`, `?luta` e `?dir`.
+Rotas de teste: `?gallery`, `?gallery=duo`, `?gallery=real&div=3` (elenco real de uma categoria), `?luta` (aceita `&real=r-ilia-topuria`) e `?dir`.

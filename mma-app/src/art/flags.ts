@@ -90,6 +90,24 @@ export const COUNTRIES: { code: string; name: string; adj: string }[] = [
   { code: "CO", name: "Colômbia", adj: "colombiano" },
   { code: "PE", name: "Peru", adj: "peruano" },
   { code: "AO", name: "Angola", adj: "angolano" },
+  { code: "EN", name: "Inglaterra", adj: "inglês" },
+  { code: "HR", name: "Croácia", adj: "croata" },
+  { code: "CZ", name: "Tchéquia", adj: "tcheco" },
+  { code: "UA", name: "Ucrânia", adj: "ucraniano" },
+  { code: "RS", name: "Sérvia", adj: "sérvio" },
+  { code: "MD", name: "Moldávia", adj: "moldávio" },
+  { code: "TR", name: "Turquia", adj: "turco" },
+  { code: "AM", name: "Armênia", adj: "armênio" },
+  { code: "AZ", name: "Azerbaijão", adj: "azeri" },
+  { code: "UZ", name: "Uzbequistão", adj: "uzbeque" },
+  { code: "AE", name: "Emirados Árabes", adj: "emiradense" },
+  { code: "IQ", name: "Iraque", adj: "iraquiano" },
+  { code: "MM", name: "Mianmar", adj: "birmanês" },
+  { code: "ZA", name: "África do Sul", adj: "sul-africano" },
+  { code: "MA", name: "Marrocos", adj: "marroquino" },
+  { code: "UG", name: "Uganda", adj: "ugandense" },
+  { code: "EC", name: "Equador", adj: "equatoriano" },
+  { code: "DO", name: "República Dominicana", adj: "dominicano" },
 ];
 
 export const countryName = (code: string) => COUNTRIES.find((c) => c.code === code)?.name ?? code;
@@ -177,8 +195,13 @@ export function drawFlag(ctx: Ctx, code: string, x: number, y: number, w: number
     case "GE": {
       ctx.fillStyle = "#fff"; ctx.fillRect(x, y, w, h);
       ctx.fillStyle = "#e8112d";
-      ctx.fillRect(x + w * 0.43, y, w * 0.14, h);
-      ctx.fillRect(x, y + h * 0.4, w, h * 0.2);
+      ctx.fillRect(x + w * 0.45, y, w * 0.1, h);
+      ctx.fillRect(x, y + h * 0.42, w, h * 0.16);
+      // as quatro cruzes pequenas (diferencia da Inglaterra)
+      for (const [cx, cy] of [[0.22, 0.2], [0.78, 0.2], [0.22, 0.8], [0.78, 0.8]]) {
+        ctx.fillRect(x + w * cx - w * 0.025, y + h * cy - h * 0.12, w * 0.05, h * 0.24);
+        ctx.fillRect(x + w * cx - w * 0.07, y + h * cy - h * 0.04, w * 0.14, h * 0.08);
+      }
       break;
     }
     case "GB": unionMini(ctx, x, y, w, h); break;
@@ -245,6 +268,117 @@ export function drawFlag(ctx: Ctx, code: string, x: number, y: number, w: number
     case "CM": {
       tri(ctx, x, y, w, h, ["#007a5e", "#ce1126", "#fcd116"], true);
       star(ctx, x + w / 2, y + h / 2, h * 0.13, "#fcd116");
+      break;
+    }
+    case "EN": {
+      ctx.fillStyle = "#fff"; ctx.fillRect(x, y, w, h);
+      ctx.fillStyle = "#ce1124";
+      ctx.fillRect(x + w * 0.43, y, w * 0.14, h);
+      ctx.fillRect(x, y + h * 0.4, w, h * 0.2);
+      break;
+    }
+    case "HR": {
+      tri(ctx, x, y, w, h, ["#ff0000", "#fff", "#171796"], false);
+      const s = h * 0.09;
+      for (let r = 0; r < 4; r++) for (let c = 0; c < 4; c++) {
+        ctx.fillStyle = (r + c) % 2 ? "#fff" : "#ff0000";
+        ctx.fillRect(x + w / 2 - 2 * s + c * s, y + h * 0.26 + r * s, s + 0.3, s + 0.3);
+      }
+      break;
+    }
+    case "CZ": {
+      ctx.fillStyle = "#fff"; ctx.fillRect(x, y, w, h / 2);
+      ctx.fillStyle = "#d7141a"; ctx.fillRect(x, y + h / 2, w, h / 2);
+      ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + w * 0.5, y + h / 2); ctx.lineTo(x, y + h); ctx.closePath();
+      ctx.fillStyle = "#11457e"; ctx.fill();
+      break;
+    }
+    case "UA": tri(ctx, x, y, w, h, ["#0057b7", "#ffd700"], false); break;
+    case "RS": tri(ctx, x, y, w, h, ["#c6363c", "#0c4076", "#fff"], false); break;
+    case "MD": tri(ctx, x, y, w, h, ["#0046ae", "#ffd200", "#cc092f"], true); break;
+    case "AM": tri(ctx, x, y, w, h, ["#d90012", "#0033a0", "#f2a800"], false); break;
+    case "TR":
+    case "AZ": {
+      if (code === "TR") { ctx.fillStyle = "#e30a17"; ctx.fillRect(x, y, w, h); }
+      else tri(ctx, x, y, w, h, ["#0092bc", "#e4002b", "#00af66"], false);
+      const cx = x + w * (code === "TR" ? 0.38 : 0.47), cy = y + h / 2, r = h * (code === "TR" ? 0.25 : 0.14);
+      ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.fillStyle = "#fff"; ctx.fill();
+      ctx.beginPath(); ctx.arc(cx + r * 0.25, cy, r * 0.8, 0, Math.PI * 2); ctx.fillStyle = code === "TR" ? "#e30a17" : "#e4002b"; ctx.fill();
+      star(ctx, cx + r * 1.05, cy, r * 0.42, "#fff");
+      break;
+    }
+    case "UZ": {
+      tri(ctx, x, y, w, h, ["#0099b5", "#fff", "#1eb53a"], false);
+      ctx.fillStyle = "#ce1126";
+      ctx.fillRect(x, y + h * 0.32, w, h * 0.03);
+      ctx.fillRect(x, y + h * 0.65, w, h * 0.03);
+      ctx.beginPath(); ctx.arc(x + w * 0.14, y + h * 0.16, h * 0.1, 0, Math.PI * 2); ctx.fillStyle = "#fff"; ctx.fill();
+      ctx.beginPath(); ctx.arc(x + w * 0.16, y + h * 0.16, h * 0.085, 0, Math.PI * 2); ctx.fillStyle = "#0099b5"; ctx.fill();
+      break;
+    }
+    case "AE": {
+      tri(ctx, x, y, w, h, ["#00732f", "#fff", "#000"], false);
+      ctx.fillStyle = "#ff0000"; ctx.fillRect(x, y, w * 0.25, h);
+      break;
+    }
+    case "IQ": {
+      tri(ctx, x, y, w, h, ["#ce1126", "#fff", "#000"], false);
+      ctx.fillStyle = "#007a3d"; ctx.fillRect(x + w * 0.3, y + h * 0.45, w * 0.4, h * 0.1);
+      break;
+    }
+    case "MM": {
+      tri(ctx, x, y, w, h, ["#fecb00", "#34b233", "#ea2839"], false);
+      star(ctx, x + w / 2, y + h * 0.55, h * 0.4, "#fff");
+      break;
+    }
+    case "ZA": {
+      ctx.fillStyle = "#e03c31"; ctx.fillRect(x, y, w, h / 2);
+      ctx.fillStyle = "#001489"; ctx.fillRect(x, y + h / 2, w, h / 2);
+      ctx.lineJoin = "miter";
+      const yband = (lw: number, col: string) => {
+        ctx.strokeStyle = col; ctx.lineWidth = lw;
+        ctx.beginPath(); ctx.moveTo(x - 2, y - 1); ctx.lineTo(x + w * 0.42, y + h / 2); ctx.lineTo(x - 2, y + h + 1);
+        ctx.moveTo(x + w * 0.42, y + h / 2); ctx.lineTo(x + w + 2, y + h / 2); ctx.stroke();
+      };
+      yband(h * 0.36, "#fff");
+      yband(h * 0.2, "#007749");
+      ctx.beginPath(); ctx.moveTo(x, y + h * 0.18); ctx.lineTo(x + w * 0.28, y + h / 2); ctx.lineTo(x, y + h * 0.82); ctx.closePath();
+      ctx.fillStyle = "#ffb81c"; ctx.fill();
+      ctx.beginPath(); ctx.moveTo(x, y + h * 0.27); ctx.lineTo(x + w * 0.22, y + h / 2); ctx.lineTo(x, y + h * 0.73); ctx.closePath();
+      ctx.fillStyle = "#000"; ctx.fill();
+      break;
+    }
+    case "MA": {
+      ctx.fillStyle = "#c1272d"; ctx.fillRect(x, y, w, h);
+      ctx.strokeStyle = "#006233"; ctx.lineWidth = h * 0.05;
+      ctx.beginPath();
+      for (let i = 0; i <= 5; i++) {
+        const a = -Math.PI / 2 + (i * 4 * Math.PI) / 5;
+        const px = x + w / 2 + Math.cos(a) * h * 0.26, py = y + h / 2 + Math.sin(a) * h * 0.26;
+        if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      }
+      ctx.stroke();
+      break;
+    }
+    case "UG": {
+      const cols = ["#000", "#fcdc04", "#d90000", "#000", "#fcdc04", "#d90000"];
+      cols.forEach((c, i) => { ctx.fillStyle = c; ctx.fillRect(x, y + (h * i) / 6, w, h / 6 + 0.5); });
+      ctx.beginPath(); ctx.arc(x + w / 2, y + h / 2, h * 0.22, 0, Math.PI * 2); ctx.fillStyle = "#fff"; ctx.fill();
+      break;
+    }
+    case "EC": {
+      ctx.fillStyle = "#ffdd00"; ctx.fillRect(x, y, w, h / 2);
+      ctx.fillStyle = "#034ea2"; ctx.fillRect(x, y + h / 2, w, h / 4);
+      ctx.fillStyle = "#ed1c24"; ctx.fillRect(x, y + h * 0.75, w, h / 4);
+      ctx.beginPath(); ctx.arc(x + w / 2, y + h / 2, h * 0.13, 0, Math.PI * 2); ctx.fillStyle = "#8a6d3b"; ctx.fill();
+      break;
+    }
+    case "DO": {
+      ctx.fillStyle = "#002d62"; ctx.fillRect(x, y, w / 2, h / 2); ctx.fillRect(x + w / 2, y + h / 2, w / 2, h / 2);
+      ctx.fillStyle = "#ce1126"; ctx.fillRect(x + w / 2, y, w / 2, h / 2); ctx.fillRect(x, y + h / 2, w / 2, h / 2);
+      ctx.fillStyle = "#fff";
+      ctx.fillRect(x + w * 0.44, y, w * 0.12, h);
+      ctx.fillRect(x, y + h * 0.41, w, h * 0.18);
       break;
     }
     default: {

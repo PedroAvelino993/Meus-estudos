@@ -1,13 +1,20 @@
 // Rota de teste: ?luta abre uma luta de exemplo.
 import FightScreen, { type FightSetup } from "./FightScreen";
-import { appOf, fighterIn, genFighter, legendFighter } from "../game/gen";
-import { LEGENDS, orgById } from "../game/data";
+import { appOf, fighterIn, genFighter } from "../game/gen";
+import { orgById } from "../game/data";
+import { realById, realFighter, ROSTER } from "../game/roster";
+
+// ?real=r-islam-makhachev escolhe o adversário (padrão: Khabib)
+const devReal = (id: string | null) => {
+  const d = (id && realById(id)) || ROSTER[0];
+  return realFighter(d, d.ranks[0].div);
+};
 
 export default function DevFight() {
   const q = new URLSearchParams(location.search);
   const seed = Number(q.get("seed") ?? 5);
   const a = genFighter("a", seed, 3, 70, "zen", 27);
-  const b = legendFighter("b", LEGENDS[Number(q.get("leg") ?? 10)]);
+  const b = devReal(q.get("real"));
   const org = orgById(q.get("org") ?? "zen");
   const setup: FightSetup = {
     sides: [
@@ -35,7 +42,7 @@ export function DevDirector() {
   const ref = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
     const a = genFighter("a", 5, 3, 70, "zen", 27);
-    const b = legendFighter("b", LEGENDS[10]);
+    const b = devReal(null);
     const org = orgById("zen");
     const st = new Stage([appOf(a), appOf(b)], { name: org.name, color: org.color, accent: org.accent, tier: org.tier });
     const dir = new Director(st);

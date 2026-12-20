@@ -4,6 +4,8 @@ import { drawFighter, drawPair } from "../art/fighter";
 import { DUOS, DUO_NAMES } from "../art/duo";
 import { dimsFor } from "../art/rig";
 import { POSES, type PoseName } from "../art/poses";
+import { drawFlag } from "../art/flags";
+import { realAppearance, rosterFor } from "../game/roster";
 
 const LOOKS: Partial<Appearance>[] = [
   {},
@@ -44,6 +46,20 @@ export default function Gallery() {
           ctx.fillStyle = "#fff";
           ctx.font = "16px sans-serif";
           ctx.fillText(n, x - 40, y + 30);
+        });
+        return;
+      }
+      if (mode === "real") {
+        // ?gallery=real&div=3 : elenco real de uma categoria
+        const div = Number(params.get("div") ?? 3);
+        rosterFor(div).forEach(({ def, rank }, i) => {
+          const x = 90 + (i % 9) * 160;
+          const y = 400 + Math.floor(i / 9) * 450;
+          drawFighter(ctx, { app: realAppearance(def, div), pose: POSES.guarda, x, y, facing: 1, scale: 1.25 });
+          drawFlag(ctx, def.country, x - 50, y + 16, 24, 16);
+          ctx.fillStyle = "#fff";
+          ctx.font = "bold 14px sans-serif";
+          ctx.fillText(`${rank < 0 ? "★" : rank === 0 ? "C" : "#" + rank} ${def.last}`, x - 22, y + 30);
         });
         return;
       }

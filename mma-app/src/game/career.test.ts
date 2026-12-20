@@ -19,6 +19,8 @@ import {
   trainingOptions,
 } from "./career";
 import { fighterIn } from "./gen";
+import { ROSTER, rosterFor } from "./roster";
+import { COUNTRIES } from "../art/flags";
 import type { Career } from "./types";
 
 /** Joga uma carreira inteira com decisões automáticas razoáveis. */
@@ -83,6 +85,25 @@ describe("carreira", () => {
     expect(player(c).org).toBe("reg");
     expect(c.offers.some((o) => o.kind === "luta")).toBe(true);
     expect(trainingOptions(c).length).toBe(4);
+  });
+
+  it("a organização principal começa com o elenco real do UFC", () => {
+    const ids = new Set(ROSTER.map((d) => d.id));
+    expect(ids.size).toBe(ROSTER.length);
+    for (let div = 0; div < 8; div++) {
+      const list = rosterFor(div);
+      expect(list.filter((x) => x.rank === 0).length).toBe(1);
+      expect(list.filter((x) => x.rank > 0).length).toBeGreaterThanOrEqual(15);
+      expect(list.some((x) => x.rank < 0)).toBe(true);
+    }
+    // toda bandeira usada existe
+    for (const d of ROSTER) expect(COUNTRIES.some((k) => k.code === d.country)).toBe(true);
+    const c = newCareer({ first: "A", last: "B", nick: "", country: "BR", age: 22, div: 3, style: "completo", app: DEFAULT_APPEARANCE }, 9);
+    expect(c.champs.zen).toBe("r-justin-gaethje");
+    const zen = rankings(c, "zen").map((f) => f.id);
+    for (const id of ["r-ilia-topuria", "r-charles-oliveira", "r-max-holloway", "r-khabib-nurmagomedov", "r-conor-mcgregor"]) expect(zen).toContain(id);
+    expect(c.fighters["r-khabib-nurmagomedov"].legend).toBe(true);
+    expect(Object.values(c.fighters).filter((f) => f.org === "zen").length).toBe(18);
   });
 
   it("uma carreira longa progride, mantém números válidos e termina com um legado", () => {

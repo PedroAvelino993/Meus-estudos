@@ -109,6 +109,7 @@ O passo a passo da chave, os custos e limites, a cobertura e os controles estão
 
 Jogo de carreira de MMA com lutadores 2D desenhados e animados em código (Canvas): crie seu lutador, treine, aceite lutas e
 suba do circuito regional até a liga principal, com ranking, cinturões, patrocinadores, rede social, idade e aposentadoria.
-As lutas são simuladas e animadas, com pausas para você decidir nos momentos-chave. Organizações, marcas e lutadores são
-fictícios (dá para renomear tudo em Configurações). Salva sozinho no aparelho. Fica em `/mma/`; o código-fonte está em
+As lutas são simuladas e animadas, com pausas para você decidir nos momentos-chave. A liga principal tem os lutadores reais
+do UFC (campeão e top 15 de cada categoria, rankings de dezembro de 2026) e lendas como Khabib, Jon Jones, Anderson Silva e
+GSP no auge. Organizações, marcas e os demais lutadores são fictícios (dá para renomear tudo em Configurações). Salva sozinho no aparelho. Fica em `/mma/`; o código-fonte está em
 `mma-app/`. Detalhes em [mma-app/README.md](mma-app/README.md).

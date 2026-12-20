@@ -48,6 +48,7 @@ export interface Fighter {
   lastWeek: number; // semana da última luta
   injury: number; // semanas fora
   legend?: boolean;
+  real?: boolean; // lutador real do UFC
   trash?: boolean;
   retired?: boolean;
   log: FightLog[];

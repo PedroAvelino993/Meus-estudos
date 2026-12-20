@@ -31,7 +31,8 @@ import {
   trainingOptions,
   type TrainOpt,
 } from "../game/career";
-import { DIVISIONS, LEGENDS, ORG_DEFAULT_NAMES, ORGS, orgById, styleName } from "../game/data";
+import { DIVISIONS, ORG_DEFAULT_NAMES, ORGS, orgById, styleName } from "../game/data";
+import { ROSTER } from "../game/roster";
 import { appOf, attrAvg } from "../game/gen";
 import type { Career, CareerEvent, Fighter, Settings } from "../game/types";
 import FighterCanvas, { type Prop } from "./FighterCanvas";
@@ -927,14 +928,21 @@ function NamesSheet({ settings, setSettings, c, onClose }: { settings: Settings;
   const [orgs, setOrgs] = useState<Record<string, string>>({ ...settings.orgNames });
   const people = useMemo(() => {
     const out: { id: string; first: string; last: string; nick: string; tag: string }[] = [];
-    LEGENDS.forEach((L, i) => out.push({ id: `L${i}`, first: L.first, last: L.last, nick: L.nick, tag: `Lenda · ${DIVISIONS[L.div].short}` }));
+    const tagOf = (div: number, rank: number) => `${rank < 0 ? "Lenda" : rank === 0 ? "Campeão" : `#${rank}`} · ${DIVISIONS[div].short}`;
     if (c) {
+      // campeões e rivais primeiro, depois o elenco real da categoria da carreira
       const ids = new Set<string>([...Object.values(c.champs).filter(Boolean) as string[], ...Object.keys(c.player.rivals)]);
       for (const id of ids) {
         const f = c.fighters[id];
-        if (!f || f.legend || id === "player") continue;
-        out.unshift({ id, first: f.first, last: f.last, nick: f.nick, tag: c.player.rivals[id] ? "Rival" : `Campeão · ${orgById(f.org).short}` });
+        if (!f || id === "player") continue;
+        out.push({ id, first: f.first, last: f.last, nick: f.nick, tag: c.player.rivals[id] ? "Rival" : `Campeão · ${orgById(f.org).short}` });
       }
+      for (const d of ROSTER) {
+        const r = d.ranks.find((x) => x.div === c.div);
+        if (r && !ids.has(d.id)) out.push({ id: d.id, first: d.first, last: d.last, nick: d.nick, tag: tagOf(r.div, r.rank) });
+      }
+    } else {
+      for (const d of ROSTER) out.push({ id: d.id, first: d.first, last: d.last, nick: d.nick, tag: tagOf(d.ranks[0].div, d.ranks[0].rank) });
     }
     return out;
   }, [c]);
@@ -963,7 +971,7 @@ function NamesSheet({ settings, setSettings, c, onClose }: { settings: Settings;
         </div>
       }
     >
-      <p className="mb-3 text-sm text-ink-400">Todos os nomes do jogo são fictícios. Aqui você pode trocar qualquer um como quiser.</p>
+      <p className="mb-3 text-sm text-ink-400">A organização principal tem os lutadores reais do UFC (rankings de dezembro de 2026) e as lendas no auge. As organizações e os demais lutadores são fictícios. Aqui você pode trocar qualquer nome, inclusive o da organização (por exemplo, para UFC).</p>
       <div className="label mb-1.5">Organizações</div>
       <div className="mb-4 space-y-2">
         {ORGS.map((o) => (
