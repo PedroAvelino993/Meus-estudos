@@ -1,0 +1,86 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --sat: env(safe-area-inset-top, 0px);
+  --sab: env(safe-area-inset-bottom, 0px);
+  --sal: env(safe-area-inset-left, 0px);
+  --sar: env(safe-area-inset-right, 0px);
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  background: #07080c;
+  color: #f2f4f8;
+  overscroll-behavior: none;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-font-smoothing: antialiased;
+}
+body {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-2xl font-display tracking-wide transition active:scale-[0.97] disabled:opacity-40 disabled:active:scale-100;
+  }
+  .btn-red {
+    @apply btn bg-gradient-to-b from-blood-500 to-blood-700 text-white shadow-[0_8px_24px_-8px_rgba(230,41,41,.7),inset_0_1px_0_rgba(255,255,255,.25)];
+  }
+  .btn-gold {
+    @apply btn bg-gradient-to-b from-gold-400 to-gold-500 text-coal-950 shadow-[0_8px_24px_-8px_rgba(247,201,72,.6),inset_0_1px_0_rgba(255,255,255,.4)];
+  }
+  .btn-dark {
+    @apply btn border border-white/10 bg-white/[0.06] text-ink-100 hover:bg-white/10;
+  }
+  .card {
+    @apply rounded-3xl border border-white/[0.08] bg-gradient-to-b from-white/[0.07] to-white/[0.02] shadow-[0_18px_40px_-20px_rgba(0,0,0,.8)];
+  }
+  .label {
+    @apply font-cond text-[11px] font-semibold uppercase tracking-[0.18em] text-ink-400;
+  }
+  .num {
+    font-variant-numeric: tabular-nums;
+  }
+  .safe-pt {
+    padding-top: max(var(--sat), 10px);
+  }
+  .safe-pb {
+    padding-bottom: max(var(--sab), 10px);
+  }
+  .safe-px {
+    padding-left: max(var(--sal), 12px);
+    padding-right: max(var(--sar), 12px);
+  }
+  .scroll-y {
+    @apply overflow-y-auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+    touch-action: pan-y;
+  }
+}
+
+input[type="range"] {
+  accent-color: #e62929;
+}
+
+input,
+textarea {
+  user-select: text;
+  -webkit-user-select: text;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  scrollbar-width: none;
+}

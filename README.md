@@ -96,3 +96,19 @@ Pesquisa de passagens e hotéis em fontes reais, assistente de destino e planeja
 
 Nenhum preço é inventado. Sem o servidor configurado, o app explica o que falta e abre a mesma busca nos sites oficiais. Abre em `/viagens/` no mesmo link do GitHub Pages. O código-fonte fica em `viagens-app/` (frontend React + TypeScript, backend Node + TypeScript que guarda as chaves das APIs) e o app publicado é gerado em `viagens/`. Detalhes em `viagens-app/docs/`.
 
+## World Drone Simulator — drone virtual em cidades reais 3D
+
+Simulador de drone controlado pelo **movimento do celular**: inclinar, girar e levantar o iPhone pilota o drone. Também
+tem joysticks na tela e suporte a teclado e gamepad. As cidades 3D vêm do Google Photorealistic 3D Tiles, que exige
+uma chave de API do próprio usuário, guardada só no aparelho. Fica em `/drone/`; o código-fonte está em `drone-app/`.
+O passo a passo da chave, os custos e limites, a cobertura e os controles estão em
+[drone-app/README.md](drone-app/README.md).
+
+
+## MMA Legacy — carreira de MMA em 2D
+
+Jogo de carreira de MMA com lutadores 2D desenhados e animados em código (Canvas): crie seu lutador, treine, aceite lutas e
+suba do circuito regional até a liga principal, com ranking, cinturões, patrocinadores, rede social, idade e aposentadoria.
+As lutas são simuladas e animadas, com pausas para você decidir nos momentos-chave. Organizações, marcas e lutadores são
+fictícios (dá para renomear tudo em Configurações). Salva sozinho no aparelho. Fica em `/mma/`; o código-fonte está em
+`mma-app/`. Detalhes em [mma-app/README.md](mma-app/README.md).

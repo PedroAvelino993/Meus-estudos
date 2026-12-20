@@ -29,6 +29,9 @@ self.addEventListener("activate", (evento) => {
 
 self.addEventListener("fetch", (evento) => {
   if (evento.request.method !== "GET") return;
+  // Só guarda arquivos deste site. Pedidos para outros domínios (ex.: o mapa 3D do Google
+  // usado pelo simulador em /drone/) passam direto, sem ir para o cache do app.
+  if (new URL(evento.request.url).origin !== self.location.origin) return;
   evento.respondWith(
     fetch(evento.request)
       .then((resposta) => {
