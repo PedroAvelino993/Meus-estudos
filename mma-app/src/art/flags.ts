@@ -108,6 +108,15 @@ export const COUNTRIES: { code: string; name: string; adj: string }[] = [
   { code: "UG", name: "Uganda", adj: "ugandense" },
   { code: "EC", name: "Equador", adj: "equatoriano" },
   { code: "DO", name: "República Dominicana", adj: "dominicano" },
+  { code: "BE", name: "Bélgica", adj: "belga" },
+  { code: "AT", name: "Áustria", adj: "austríaco" },
+  { code: "CH", name: "Suíça", adj: "suíço" },
+  { code: "LT", name: "Lituânia", adj: "lituano" },
+  { code: "DK", name: "Dinamarca", adj: "dinamarquês" },
+  { code: "NO", name: "Noruega", adj: "norueguês" },
+  { code: "FI", name: "Finlândia", adj: "finlandês" },
+  { code: "IS", name: "Islândia", adj: "islandês" },
+  { code: "JM", name: "Jamaica", adj: "jamaicano" },
 ];
 
 export const countryName = (code: string) => COUNTRIES.find((c) => c.code === code)?.name ?? code;
@@ -379,6 +388,29 @@ export function drawFlag(ctx: Ctx, code: string, x: number, y: number, w: number
       ctx.fillStyle = "#fff";
       ctx.fillRect(x + w * 0.44, y, w * 0.12, h);
       ctx.fillRect(x, y + h * 0.41, w, h * 0.18);
+      break;
+    }
+    case "BE": tri(ctx, x, y, w, h, ["#000", "#fdda24", "#ef3340"], true); break;
+    case "AT": tri(ctx, x, y, w, h, ["#ed2939", "#fff", "#ed2939"], false); break;
+    case "LT": tri(ctx, x, y, w, h, ["#fdb913", "#006a44", "#c1272d"], false); break;
+    case "DK": nordic(ctx, x, y, w, h, "#c8102e", "#fff"); break;
+    case "NO": nordic(ctx, x, y, w, h, "#ba0c2f", "#00205b"); break;
+    case "FI": nordic(ctx, x, y, w, h, "#fff", "#002f6c"); break;
+    case "IS": nordic(ctx, x, y, w, h, "#02529c", "#dc1e35"); break;
+    case "CH": {
+      ctx.fillStyle = "#da291c"; ctx.fillRect(x, y, w, h);
+      ctx.fillStyle = "#fff";
+      ctx.fillRect(x + w * 0.44, y + h * 0.2, w * 0.12, h * 0.6);
+      ctx.fillRect(x + w * 0.32, y + h * 0.41, w * 0.36, h * 0.18);
+      break;
+    }
+    case "JM": {
+      ctx.fillStyle = "#009b3a"; ctx.fillRect(x, y, w, h);
+      ctx.fillStyle = "#000";
+      ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + w / 2, y + h / 2); ctx.lineTo(x, y + h); ctx.closePath(); ctx.fill();
+      ctx.beginPath(); ctx.moveTo(x + w, y); ctx.lineTo(x + w / 2, y + h / 2); ctx.lineTo(x + w, y + h); ctx.closePath(); ctx.fill();
+      ctx.strokeStyle = "#fed100"; ctx.lineWidth = h * 0.14;
+      ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + w, y + h); ctx.moveTo(x + w, y); ctx.lineTo(x, y + h); ctx.stroke();
       break;
     }
     default: {

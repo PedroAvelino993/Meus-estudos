@@ -5,7 +5,7 @@ import { BRANDS, brandById } from "../art/logos";
 import { ATTR_KEYS, simulateFight, type Attrs, type FightResult, type Plan, type Style } from "../fight/engine";
 import { DIVISIONS, ORGS, orgById } from "./data";
 import { appOf, attrAvg, clamp, fighterIn, genAttrs, genFighter, pick, randInt, rng, type Rng } from "./gen";
-import { realFighter, rosterFor } from "./roster";
+import { lowerFor, realFighter, rosterFor } from "./roster";
 import { FAN_HANDLES, hater, lossPost, MEDIA, rivalTaunt, selfPost, winPost } from "./text";
 import type { Career, CareerEvent, Coach, ContractOffer, Fighter, FightOffer, Player, Post, PostFight, SponsorDeal } from "./types";
 
@@ -87,12 +87,21 @@ export function newCareer(inp: NewPlayerInput, seed = Math.floor(Math.random() *
   for (const { def } of real) c.fighters[def.id] = realFighter(def, inp.div, "zen");
   // NPCs gerados completam as organizações
   const levels: Record<string, [number, number]> = { reg: [33, 49], iron: [45, 60], gcs: [55, 71], zen: [64, 84] };
-  for (const o of ORGS) {
+  // os demais lutadores reais do UFC vão para as ligas menores (os mais experientes no Global)
+  const lower = lowerFor(inp.div);
+  for (const o of [...ORGS].reverse()) {
     const n = o.id === "zen" ? Math.max(0, o.size - real.length) : o.size;
     for (let i = 0; i < n; i++) {
-      const id = uid(c, "n");
-      const lv = levels[o.id][0] + R() * (levels[o.id][1] - levels[o.id][0]);
-      c.fighters[id] = genFighter(id, Math.floor(R() * 1e9), inp.div, lv, o.id);
+      const L = o.id === "zen" ? undefined : lower.shift();
+      const id = L ? L.id : uid(c, "n");
+      const lv = levels[o.id][0] + (L ? (1 - i / n) * 0.7 + R() * 0.3 : R()) * (levels[o.id][1] - levels[o.id][0]);
+      const f = genFighter(id, Math.floor(R() * 1e9), inp.div, lv, o.id, L?.age);
+      if (L) {
+        const [w, l, d] = L.rec;
+        const ko = Math.min(w, f.rec.ko), sub = Math.min(w - ko, f.rec.sub);
+        Object.assign(f, { first: L.first, last: L.last, nick: L.nick, country: L.country, real: true, rec: { w, l, d, ko, sub, dec: w - ko - sub } });
+      }
+      c.fighters[id] = f;
     }
     c.nextEventWeek[o.id] = 1 + Math.floor(R() * o.events);
   }

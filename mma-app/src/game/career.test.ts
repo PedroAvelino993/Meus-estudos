@@ -103,6 +103,7 @@ describe("carreira", () => {
     const zen = rankings(c, "zen").map((f) => f.id);
     for (const id of ["r-ilia-topuria", "r-charles-oliveira", "r-max-holloway", "r-khabib-nurmagomedov", "r-conor-mcgregor"]) expect(zen).toContain(id);
     expect(c.fighters["r-khabib-nurmagomedov"].legend).toBe(true);
+    expect(Object.values(c.fighters).filter((f) => f.org !== "zen" && f.real).length).toBeGreaterThan(30);
     expect(Object.values(c.fighters).filter((f) => f.org === "zen").length).toBe(18);
   });
 
